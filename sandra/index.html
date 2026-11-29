@@ -200,26 +200,38 @@
 
   /* ABOUT */
   .about{
-    background:var(--sky-deep); color:#eef2f4; padding:16vh 5vw; margin-top:8vh;
+    background:var(--sky-deep); color:#eef2f4; margin-top:8vh;
   }
   .about-grid{
-    max-width:1200px; margin:0 auto; display:grid; grid-template-columns:0.8fr 1fr 1.3fr; gap:6vw; align-items:center;
+    display:grid; grid-template-columns:1fr 1fr; align-items:stretch; min-height:85vh;
   }
   .about-portrait{
-    width:100%; aspect-ratio:3/4; border-radius:6px; border:1.5px solid var(--accent);
-    background:var(--cloud); display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
+    position:relative; width:100%; height:100%; overflow:hidden;
   }
-  .about-portrait svg{ width:34%; height:34%; opacity:.45; color:var(--sky-deep); }
-  .about-portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; }
+  .about-portrait img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .about-portrait::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to right, transparent 55%, var(--sky-deep) 100%);
+    pointer-events:none;
+  }
+  @media (max-width: 900px){
+    .about-portrait::after{ background:linear-gradient(to bottom, transparent 55%, var(--sky-deep) 100%); }
+  }
+  .about-text{
+    display:flex; flex-direction:column; justify-content:center; padding:8vh 6vw;
+  }
+  .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; margin-bottom:34px; }
   .about h2 em{ color:var(--accent); font-style:italic; }
-  .about p{ font-size:1rem; line-height:1.85; color:#cbd0d9; max-width:46ch; }
-  .about .sig{ margin-top:30px; font-family:'Caveat',cursive; font-weight:600; font-size:1.8rem; color:var(--accent2); }
+  .about p{
+    font-size:1rem; line-height:1.85; color:#cbd0d9; max-width:46ch;
+    border-left:2px solid var(--accent); padding-left:24px;
+  }
+  .about .prize-mention{ font-size:0.86rem; color:var(--accent); opacity:.95; margin-top:14px; padding-left:24px; border-left:2px solid transparent; }
+  .about .sig{ margin-top:30px; margin-left:24px; font-family:'Caveat',cursive; font-weight:600; font-size:1.8rem; color:var(--accent2); }
 
   @media (max-width: 900px){
-    .about-grid{ grid-template-columns:1fr; gap:6vh; }
-    .about-portrait{ max-width:280px; margin:0 auto; }
+    .about-grid{ grid-template-columns:1fr; min-height:auto; }
+    .about-portrait{ aspect-ratio:4/3; }
   }
 
   /* CONTACT / FOOTER */
@@ -291,17 +303,12 @@
 <section class="about" id="about">
   <div class="about-grid">
     <div class="about-portrait">
-      <!-- Remplacer par <img src="images/sandra-portrait.jpg" alt="Portrait de Sandra Caplain"> une fois la photo fournie -->
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-        <path d="M20 3 C14 5 9 10 7 16 C6 19 6 20 6 20 C6 20 7 20 10 19 C16 17 19 12 21 6 Z"/>
-        <path d="M20 3 L7 16"/>
-      </svg>
+      <img src="images/sandra-portrait.jpg" alt="Sandra Caplain, 2ᵉ prix du concours Leroy Merlin Saint-Brieuc">
     </div>
-    <div>
+    <div class="about-text">
       <h2>À propos de <em>l'artiste</em></h2>
-    </div>
-    <div>
-      <p>Sandra Caplain peint à l'huile et à l'aquarelle, portée par une fascination constante pour le ciel et la mer — leurs lumières changeantes, leurs tempêtes passagères, leurs accalmies. Chaque toile part d'un instant observé et retravaillé en atelier, jusqu'à ce que la lumière retrouve son mouvement.</p>
+      <p>Sandra dessine depuis l'enfance. Le pastel a été sa première langue, celle des portraits et des visages, longtemps avant la toile. Puis le regard s'est tourné vers le dehors — les paysages, les bateaux amarrés, les lignes d'un port au petit matin. Aujourd'hui, c'est le ciel qui l'occupe : ses lumières changeantes, ses tempêtes passagères, ses accalmies. Chaque toile part d'un instant observé, retravaillé en atelier jusqu'à ce que la lumière retrouve son mouvement.</p>
+      <p class="prize-mention">Lauréate du 2<sup>e</sup> prix du concours Leroy Merlin Saint-Brieuc.</p>
       <div class="sig">— Sandra</div>
     </div>
   </div>
