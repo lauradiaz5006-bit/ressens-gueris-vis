@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandra Caplain — Peintures</title>
+<meta name="description" content="Sandra Caplain, peintre — ciels, mers et lumières. Portfolio de toiles originales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2430;
+    --paper:#f6f3ee;
+    --cloud:#e7e3da;
+    --sky:#3c5a73;
+    --sky-deep:#1f3344;
+    --accent:#c9a66b;
+    --dur: 1.1s;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Inter', sans-serif; font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--sky); color:var(--paper);}
+
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
+
+  /* cursor-follow dot */
+  #dot{
+    position:fixed; width:10px; height:10px; border-radius:50%;
+    background:var(--paper); mix-blend-mode:difference; pointer-events:none;
+    z-index:999; transform:translate(-50%,-50%); transition:width .25s,height .25s;
+  }
+
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 5vw; mix-blend-mode:difference;
+  }
+  nav .wordmark{ color:#fff; font-family:'Fraunces', serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase;}
+  nav a{ color:#fff; text-decoration:none; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; margin-left:28px;}
+
+  /* HERO */
+  .hero{
+    height:100vh; position:relative; display:flex; align-items:flex-end;
+    overflow:hidden; background:#0e1a24;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transform:scale(1.08); opacity:0.88;
+    animation:heroZoom 16s ease-out forwards;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1); } }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(10,16,22,.75) 0%, rgba(10,16,22,0.05) 45%, rgba(10,16,22,.15) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2; padding:0 5vw 9vh; color:#fdfbf7; max-width:1000px;
+  }
+  .hero-eyebrow{
+    font-size:0.72rem; letter-spacing:4px; text-transform:uppercase; opacity:.75; margin-bottom:18px;
+    font-family:'Inter',sans-serif;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 8vw, 6.4rem); font-weight:400; line-height:0.98; letter-spacing:-1px;
+  }
+  .hero h1 em{ font-style:italic; font-weight:300; color:var(--accent); }
+  .scroll-cue{
+    position:absolute; bottom:38px; left:5vw; z-index:2; color:#fdfbf7; font-size:0.68rem;
+    letter-spacing:3px; text-transform:uppercase; display:flex; align-items:center; gap:12px; opacity:.8;
+  }
+  .scroll-cue .line{width:36px; height:1px; background:#fdfbf7; animation:pulse 2s infinite;}
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  /* INTRO / STATEMENT */
+  .statement{
+    padding:16vh 5vw; max-width:980px; margin:0 auto; text-align:center;
+  }
+  .statement p{
+    font-family:'Fraunces', serif; font-weight:300; font-style:italic;
+    font-size:clamp(1.4rem, 3.2vw, 2.4rem); line-height:1.5; color:var(--sky-deep);
+  }
+  .statement .credit{
+    margin-top:28px; font-family:'Inter',sans-serif; font-size:0.72rem; letter-spacing:2px;
+    text-transform:uppercase; color:#8a8378;
+  }
+
+  /* GALLERY */
+  .gallery-head{
+    padding:4vh 5vw 2vh; display:flex; justify-content:space-between; align-items:baseline;
+    border-top:1px solid #d8d2c4;
+  }
+  .gallery-head h2{ font-size:clamp(1.6rem,4vw,2.6rem); font-weight:400; }
+  .gallery-head span{ font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:#8a8378; }
+
+  .piece{
+    position:relative; width:100%; overflow:hidden;
+    opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1s ease;
+  }
+  .piece.in{ opacity:1; transform:translateY(0); }
+  .piece img{
+    width:100%; display:block; transition:transform 1.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .piece:hover img{ transform:scale(1.035); }
+  .piece .meta{
+    padding:22px 5vw 60px; display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:8px;
+  }
+  .piece .meta .num{ font-size:0.72rem; letter-spacing:2px; color:#8a8378; }
+  .piece .meta .title{ font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; color:var(--sky-deep); }
+
+  .piece.wide img{ max-height:88vh; object-fit:cover; }
+
+  /* ABOUT */
+  .about{
+    background:var(--sky-deep); color:#eef2f4; padding:16vh 5vw; margin-top:8vh;
+  }
+  .about-grid{
+    max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1.3fr; gap:8vw; align-items:center;
+  }
+  .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; }
+  .about h2 em{ color:var(--accent); font-style:italic; }
+  .about p{ font-size:1rem; line-height:1.85; color:#cbd4da; max-width:46ch; }
+  .about .sig{ margin-top:30px; font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem; color:var(--accent); }
+
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns:1fr; gap:6vh; }
+  }
+
+  /* CONTACT / FOOTER */
+  footer{
+    padding:14vh 5vw 8vh; text-align:center;
+  }
+  footer h2{ font-size:clamp(1.8rem,5vw,3.4rem); font-weight:400; margin-bottom:28px; }
+  footer a.mail{
+    display:inline-block; font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem;
+    color:var(--sky-deep); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:4px;
+  }
+  footer .foot-meta{
+    margin-top:60px; font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:#8a8378;
+  }
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+
+<nav>
+  <div class="wordmark">Sandra Caplain</div>
+  <div>
+    <a href="#oeuvres">Œuvres</a>
+    <a href="#about">À propos</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="images/oeuvre-07.jpg" alt="Lumière sur la mer, peinture de Sandra Caplain">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Peintures à l'huile &amp; aquarelle</div>
+    <h1>Ciels, <em>mers</em><br>&amp; lumières</h1>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> faire défiler</div>
+</section>
+
+<section class="statement">
+  <p>« Je peins l'instant où le ciel et la mer se répondent —<br>
+  la lumière qui traverse les nuages, l'écume qui s'efface. »</p>
+  <div class="credit">Sandra Caplain, peintre</div>
+</section>
+
+<section id="oeuvres">
+  <div class="gallery-head">
+    <h2>Œuvres</h2>
+    <span>09 pièces</span>
+  </div>
+
+  <div class="piece wide" data-title="Ciel de traîne" data-num="01">
+    <img src="images/oeuvre-01.jpg" loading="lazy" alt="Ciel de traîne, huile sur toile">
+    <div class="meta"><span class="num">01 — Huile sur toile</span><span class="title">Ciel de traîne</span></div>
+  </div>
+
+  <div class="piece" data-title="Horizon vert" data-num="02">
+    <img src="images/oeuvre-02.jpg" loading="lazy" alt="Horizon vert, huile sur toile">
+    <div class="meta"><span class="num">02 — Huile sur toile</span><span class="title">Horizon vert</span></div>
+  </div>
+
+  <div class="piece wide" data-title="Colonne de nuages" data-num="03">
+    <img src="images/oeuvre-03.jpg" loading="lazy" alt="Colonne de nuages, huile sur toile">
+    <div class="meta"><span class="num">03 — Huile sur toile</span><span class="title">Colonne de nuages</span></div>
+  </div>
+
+  <div class="piece wide" data-title="Vol au-dessus des vagues" data-num="04">
+    <img src="images/oeuvre-04.jpg" loading="lazy" alt="Vol au-dessus des vagues, huile sur toile">
+    <div class="meta"><span class="num">04 — Huile sur toile</span><span class="title">Vol au-dessus des vagues</span></div>
+  </div>
+
+  <div class="piece wide" data-title="Fenêtre sur l'orage" data-num="05">
+    <img src="images/oeuvre-05.jpg" loading="lazy" alt="Fenêtre sur l'orage, huile sur toile">
+    <div class="meta"><span class="num">05 — Huile sur toile</span><span class="title">Fenêtre sur l'orage</span></div>
+  </div>
+
+  <div class="piece wide" data-title="Grand bleu" data-num="06">
+    <img src="images/oeuvre-06.jpg" loading="lazy" alt="Grand bleu, huile sur toile">
+    <div class="meta"><span class="num">06 — Huile sur toile</span><span class="title">Grand bleu</span></div>
+  </div>
+
+  <div class="piece wide" data-title="Étoile sur la baie" data-num="07">
+    <img src="images/oeuvre-07.jpg" loading="lazy" alt="Étoile sur la baie, huile sur toile">
+    <div class="meta"><span class="num">07 — Huile sur toile</span><span class="title">Étoile sur la baie</span></div>
+  </div>
+
+  <div class="piece" data-title="Aube rose" data-num="08">
+    <img src="images/oeuvre-09.jpg" loading="lazy" alt="Aube rose, huile sur toile">
+    <div class="meta"><span class="num">08 — Huile sur toile</span><span class="title">Aube rose</span></div>
+  </div>
+
+  <div class="piece" data-title="Carapace" data-num="09">
+    <img src="images/oeuvre-08-aquarelle.jpg" loading="lazy" alt="Carapace, aquarelle et encre">
+    <div class="meta"><span class="num">09 — Aquarelle &amp; encre</span><span class="title">Carapace</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <h2>À propos de <em>l'artiste</em></h2>
+    </div>
+    <div>
+      <p>Sandra Caplain peint à l'huile et à l'aquarelle, portée par une fascination constante pour le ciel et la mer — leurs lumières changeantes, leurs tempêtes passagères, leurs accalmies. Chaque toile part d'un instant observé et retravaillé en atelier, jusqu'à ce que la lumière retrouve son mouvement.</p>
+      <div class="sig">— Sandra</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Une toile, une commande,<br>une question.</h2>
+  <a class="mail" href="mailto:sandra.caplain@sfr.fr">sandra.caplain@sfr.fr</a>
+  <div class="foot-meta">Sandra Caplain — Peintures originales</div>
+</footer>
+
+<script>
+  // cursor dot
+  const dot = document.getElementById('dot');
+  window.addEventListener('mousemove', e=>{
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, .piece').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{ dot.style.width='34px'; dot.style.height='34px'; });
+    el.addEventListener('mouseleave', ()=>{ dot.style.width='10px'; dot.style.height='10px'; });
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.piece').forEach(p=>io.observe(p));
+</script>
+
+</body>
+</html>
