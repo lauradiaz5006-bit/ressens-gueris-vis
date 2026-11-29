@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sandra Caplain — Peintures</title>
-<meta name="description" content="Sandra Caplain, peintre — esprit libre inspiré par la nature, les animaux et l'univers amérindien. Portfolio de toiles originales.">
+<meta name="description" content="Sandra Caplain, peintre — ciels, mers et lumières. Portfolio de toiles originales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Caveat:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#2b2117;
-    --paper:#f4ead8;
-    --cloud:#e7d9bb;
-    --sky:#9c5a34;
-    --sky-deep:#3c2a1e;
-    --accent:#c17b3a;
-    --accent2:#3f8a82;
+    --ink:#2e1f28;
+    --paper:#f8f1e9;
+    --cloud:#ead9ce;
+    --sky:#6d3f4f;
+    --sky-deep:#3a2130;
+    --accent:#b8865a;
+    --accent2:#7a8c7a;
     --dur: 1.1s;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -74,7 +74,7 @@
   .hero h1{
     font-size:clamp(2.6rem, 8vw, 6.4rem); font-weight:400; line-height:0.98; letter-spacing:-1px;
   }
-  .hero h1 em{ font-style:italic; font-weight:300; color:var(--accent); }
+  .hero h1 em{ font-family:'Caveat',cursive; font-style:normal; font-weight:600; color:var(--accent); }
   .hero-sub{
     margin-top:22px; max-width:440px; font-family:'Inter',sans-serif; font-weight:300;
     font-size:0.98rem; line-height:1.6; color:#fdfbf7; opacity:.88;
@@ -97,8 +97,8 @@
     font-size:clamp(1.4rem, 3.2vw, 2.4rem); line-height:1.5; color:var(--sky-deep);
   }
   .statement .credit{
-    margin-top:28px; font-family:'Inter',sans-serif; font-size:0.72rem; letter-spacing:2px;
-    text-transform:uppercase; color:#8a8378;
+    margin-top:18px; font-family:'Caveat',cursive; font-weight:600; font-size:1.3rem;
+    letter-spacing:0.5px; color:var(--accent);
   }
 
   /* GALLERY */
@@ -188,7 +188,7 @@
   .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; }
   .about h2 em{ color:var(--accent); font-style:italic; }
   .about p{ font-size:1rem; line-height:1.85; color:#cbd4da; max-width:46ch; }
-  .about .sig{ margin-top:30px; font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem; color:var(--accent); }
+  .about .sig{ margin-top:30px; font-family:'Caveat',cursive; font-weight:600; font-size:1.8rem; color:var(--accent); }
 
   @media (max-width: 760px){
     .about-grid{ grid-template-columns:1fr; gap:6vh; }
@@ -291,10 +291,10 @@
   // statut: "Vendue" / "Disponible" / "Sur commande" / null (= pas de badge).
   // ---------------------------------------------------------------
   const OEUVRES = [
-    { num:'01', medium:'Huile sur toile',     titre:'Ciel de traîne',            img:'images/oeuvre-01.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
-    { num:'02', medium:'Huile sur toile',     titre:'Horizon vert',              img:'images/oeuvre-02.jpg',          cls:'',      dimensions:null, statut:'Vendue' },
-    { num:'03', medium:'Huile sur toile',     titre:'Colonne de nuages',         img:'images/oeuvre-03.jpg',          cls:'tall',  dimensions:null, statut:'Vendue' },
-    { num:'04', medium:'Huile sur toile',     titre:'Vol au-dessus des vagues',  img:'images/oeuvre-04.jpg',          cls:'xpano', dimensions:null, statut:'Vendue' },
+    { num:'01', medium:'Huile sur toile',     titre:'Vol au-dessus des vagues',  img:'images/oeuvre-04.jpg',          cls:'xpano', dimensions:null, statut:'Vendue' },
+    { num:'02', medium:'Huile sur toile',     titre:'Ciel de traîne',            img:'images/oeuvre-01.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
+    { num:'03', medium:'Huile sur toile',     titre:'Horizon vert',              img:'images/oeuvre-02.jpg',          cls:'',      dimensions:null, statut:'Vendue' },
+    { num:'04', medium:'Huile sur toile',     titre:'Colonne de nuages',         img:'images/oeuvre-03.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
     { num:'05', medium:'Huile sur toile',     titre:"Fenêtre sur l'orage",       img:'images/oeuvre-05.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
     { num:'06', medium:'Huile sur toile',     titre:'Grand bleu',                img:'images/oeuvre-06.jpg',          cls:'xpano', dimensions:null, statut:'Vendue' },
     { num:'07', medium:'Huile sur toile',     titre:'Étoile sur la baie',        img:'images/oeuvre-07.jpg',          cls:'tall',  dimensions:null, statut:'Vendue' },
