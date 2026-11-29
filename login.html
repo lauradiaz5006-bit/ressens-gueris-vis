@@ -96,6 +96,18 @@
     .tb-form{display:grid;gap:.5rem;justify-items:start}
     .tb-form .champ{width:100%;margin-bottom:0}
     .tb-form .btn{padding:.55rem .95rem;font-size:.86rem}
+    .cmd{border:1px solid var(--rose);border-radius:var(--rayon);padding:1rem 1.1rem;margin-top:1rem;background:var(--blanc)}
+    .cmd-tete{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;align-items:baseline}
+    .cmd-num{font-weight:700;color:var(--prune)}
+    .cmd-date{color:var(--prune-doux);font-size:.9rem}
+    .cmd-statut{display:inline-block;margin:.5rem 0;padding:.2rem .7rem;border-radius:999px;background:var(--rose);color:var(--prune);font-size:.85rem;font-weight:600}
+    .cmd ul{list-style:none;margin:.3rem 0;padding:0}
+    .cmd li{display:flex;gap:.7rem;align-items:center;padding:.35rem 0}
+    .cmd li img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}
+    .cmd li span{flex:1}
+    .cmd-total{display:flex;justify-content:space-between;border-top:1px solid var(--rose);margin-top:.5rem;padding-top:.5rem;font-weight:700;color:var(--prune)}
+    .cmd-adr{white-space:pre-line;font-size:.92rem;color:var(--prune-doux);margin:.6rem 0 0}
+    .cmd-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
     .tb-etiq{font:600 .8rem/1.2 var(--texte);color:var(--prune)}
     .tb-valeur{color:var(--prune);word-break:break-all}
     .tb-photo{display:flex;gap:1rem;align-items:center}
@@ -309,6 +321,7 @@
           <a class="eb-lien" id="nav-pro" href="pro.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 5V3h6v2M4 11h16"/></svg><span>Genesolia Pro</span></a>
           
           <button type="button" class="eb-lien" data-panneau="abonnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM4 11h16"/></svg><span>Mes abonnements</span></button>
+          <button type="button" class="eb-lien" data-panneau="commandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Mes commandes</span></button>
           <button type="button" class="eb-lien" data-panneau="infos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mes infos</span></button>
         </nav>
         <div class="eb-panneaux">
@@ -438,6 +451,13 @@
         </div>
       </section>
 
+      <section class="eb-panneau" data-p="commandes" aria-label="Mes commandes" hidden>
+        <section class="tb-carte" aria-labelledby="t-cmd">
+          <h2 id="t-cmd">Mes commandes</h2>
+          <p class="tb-aide">Tes commandes de la boutique et tes arbres imprimés : ce que tu as payé, où elles en sont, et le suivi du colis.</p>
+          <div id="cmd-liste"><p class="tb-aide">Chargement…</p></div>
+        </section>
+      </section>
       <section class="eb-panneau" data-p="infos" aria-label="Mes infos" hidden>
         <div class="tb-grille">
         <section class="tb-carte" aria-labelledby="t-reperes">
@@ -764,14 +784,57 @@
   (function () {
     'use strict';
     function $(id) { return document.getElementById(id); }
-    var PANNEAUX = ['accueil', 'arbre', 'cercle', 'journal', 'abonnement', 'infos'], sb = null, user = null, journalOuvert = false;
+    var PANNEAUX = ['accueil', 'arbre', 'cercle', 'journal', 'abonnement', 'commandes', 'infos'], sb = null, user = null, journalOuvert = false;
     var D = window.GENESOLIA_EMOTIONS || [];
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var commandesChargees = false;
+    var ETAPES = { created: 'Commande reçue', brouillon: 'Commande reçue', passed: 'En préparation', in_production: 'En impression', printed: 'Imprimée, prête à partir', shipped: 'Expédiée', in_transit: 'En route', delivered: 'Livrée', canceled: 'Annulée', cancelled: 'Annulée', rejected: 'Annulée', failed: 'Un souci : on te contacte' };
+    function eur(n) { var v = Number(n); return isNaN(v) ? '' : v.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; }
+    function adresseTxt(a) { a = a || {}; return [a.nom, (a.ligne1 || '') + (a.ligne2 ? ', ' + a.ligne2 : ''), ((a.code_postal || '') + ' ' + (a.ville || '')).trim(), 'France'].filter(function (x) { return String(x || '').trim(); }).join('\n'); }
+    function chargerCommandes() {
+      var z = $('cmd-liste'); if (!z || commandesChargees || !sb) return;
+      sb.rpc('mes_commandes').then(function (r) {
+        if (r.error) { z.innerHTML = '<p class="tb-aide">Impossible de charger tes commandes pour le moment. Réessaie dans un instant.</p>'; return; }
+        commandesChargees = true;
+        var L = r.data || [];
+        if (!L.length) { z.innerHTML = '<p class="tb-aide">Tu n’as pas encore de commande. <a href="boutique.html">Voir la boutique</a></p>'; return; }
+        window.__commandes = L;
+        z.innerHTML = L.map(function (c, i) {
+          var st = ETAPES[String(c.statut || '').toLowerCase()] || 'Commande reçue';
+          var d = c.date ? new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+          var lignes = (c.lignes || []).map(function (l) {
+            var q = Number(l.q) || 1;
+            return '<li>' + (l.photo ? '<img src="' + esc(l.photo) + '" alt="" loading="lazy">' : '') + '<span>' + (q > 1 ? q + ' × ' : '') + esc(l.nom) + (l.detail ? ' <small>(' + esc(l.detail) + ')</small>' : '') + '</span><b>' + eur(Number(l.prix) * q) + '</b></li>';
+          }).join('');
+          var suivi = c.suivi_url ? '<a class="btn btn-plein" href="' + esc(c.suivi_url) + '" target="_blank" rel="noopener">Suivre mon colis</a>' : '';
+          var code = c.suivi_code ? '<p class="tb-aide">Numéro de suivi : <b>' + esc(c.suivi_code) + '</b>' + (c.transporteur ? ' (' + esc(c.transporteur) + ')' : '') + '</p>' : '';
+          return '<article class="cmd"><div class="cmd-tete"><span class="cmd-num">Commande n° ' + esc(c.num) + '</span><span class="cmd-date">' + esc(d) + '</span></div>' +
+            '<span class="cmd-statut">' + esc(st) + '</span><ul>' + lignes + '</ul>' +
+            '<p class="cmd-total"><span>Total payé, livraison comprise</span><span>' + eur(c.total) + '</span></p>' +
+            '<p class="cmd-adr"><b>Livraison à</b>\n' + esc(adresseTxt(c.adresse)) + '</p>' + code +
+            '<div class="cmd-actions">' + suivi + '<button type="button" class="btn btn-trait" data-recu="' + i + '">Imprimer mon reçu</button></div>' +
+            '<p class="tb-aide">Une question sur cette commande ? Écris-nous à <a href="mailto:contact@genesolia.fr">contact@genesolia.fr</a> en rappelant le n° ' + esc(c.num) + '.</p></article>';
+        }).join('');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-recu]'); if (!b) return;
+      var c = (window.__commandes || [])[Number(b.getAttribute('data-recu'))]; if (!c) return;
+      var d = c.date ? new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      var w = window.open('', '_blank'); if (!w) return;
+      w.document.write('<!doctype html><meta charset="utf-8"><title>Reçu ' + esc(c.num) + '</title><style>body{font:16px/1.5 Georgia,serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#3a1a33}h1{font-size:1.5rem}table{width:100%;border-collapse:collapse;margin:1rem 0}td{padding:.4rem 0;border-bottom:1px solid #eee}td:last-child{text-align:right}.t{font-weight:700}small{color:#777}</style>' +
+        '<h1>Genesolia · Reçu de commande</h1><p>Commande n° <b>' + esc(c.num) + '</b><br>Payée le ' + esc(d) + '</p><table>' +
+        (c.lignes || []).map(function (l) { var q = Number(l.q) || 1; return '<tr><td>' + (q > 1 ? q + ' × ' : '') + esc(l.nom) + (l.detail ? ' <small>(' + esc(l.detail) + ')</small>' : '') + '</td><td>' + eur(Number(l.prix) * q) + '</td></tr>'; }).join('') +
+        '<tr><td>Livraison</td><td>offerte</td></tr><tr class="t"><td>Total payé</td><td>' + eur(c.total) + '</td></tr></table>' +
+        '<p style="white-space:pre-line"><b>Livraison à</b>\n' + esc(adresseTxt(c.adresse)) + '</p><p><small>Genesolia · genesolia.fr · contact@genesolia.fr. Paiement sécurisé par Stripe. Ce reçu récapitule ta commande.</small></p><script>window.onload=function(){window.print()}<\/script>');
+      w.document.close();
+    });
     function montrer(p, sansDefiler) {
       if (PANNEAUX.indexOf(p) < 0) p = 'accueil';
       document.querySelectorAll('.eb-panneau').forEach(function (x) { x.hidden = x.getAttribute('data-p') !== p; });
       document.querySelectorAll('.eb-lien').forEach(function (b) { if (b.getAttribute('data-panneau') === p) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
       try { history.replaceState(null, '', location.pathname + location.search + (p === 'accueil' ? '' : '#' + p)); } catch (e) {}
+      if (p === 'commandes') chargerCommandes();
       if (p === 'journal' && !journalOuvert && window.GenesoliaJournal) { journalOuvert = true; window.GenesoliaJournal.ouvrir($('journal-app'), sb, user).then(accueilEmotion); }
       if (!sansDefiler) { var t = document.querySelector('.eb'); if (t && t.getBoundingClientRect().top < 0) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }
     }
@@ -864,7 +927,7 @@
     }
     window.GenesoliaEspaceNav = {
       init: function (client, u) {
-        sb = client; user = u; journalOuvert = false;
+        sb = client; user = u; journalOuvert = false; commandesChargees = false;
         var h = (location.hash || '').slice(1), q = new URLSearchParams(location.search).get('panneau');
         montrer(PANNEAUX.indexOf(h) >= 0 ? h : (PANNEAUX.indexOf(q) >= 0 ? q : 'accueil'), true);
         var em = new URLSearchParams(location.search).get('emotion');
