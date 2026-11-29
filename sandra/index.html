@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Caveat:wght@500;600&family=Parisienne&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#f3ecd9;
-    --paper:#16261b;
-    --cloud:#213829;
-    --sky:#4a6b52;
-    --sky-deep:#0e1811;
+    --ink:#1c2238;
+    --paper:#ffffff;
+    --cloud:#f6dde2;
+    --sky:#2f4d7a;
+    --sky-deep:#16233f;
     --accent:#c9a13b;
-    --accent2:#b0552f;
+    --accent2:#c97b91;
     --dur: 1.1s;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -46,8 +46,8 @@
   nav .wordmark{ color:#fff; font-family:'Fraunces', serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase; transition:color .4s ease;}
   nav a{ color:#fff; text-decoration:none; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; margin-left:28px; transition:color .4s ease, opacity .2s ease;}
   nav a:hover{ opacity:.6; }
-  nav.scrolled{ background:rgba(22,38,27,.92); backdrop-filter:blur(8px); box-shadow:0 1px 0 rgba(0,0,0,.2); padding:16px 5vw; }
-  nav.scrolled .wordmark, nav.scrolled a{ color:var(--ink); }
+  nav.scrolled{ background:rgba(255,255,255,.92); backdrop-filter:blur(8px); box-shadow:0 1px 0 rgba(28,34,56,.08); padding:16px 5vw; }
+  nav.scrolled .wordmark, nav.scrolled a{ color:var(--sky-deep); }
 
   /* HERO */
   .hero{
@@ -94,7 +94,7 @@
   .feather-divider{ color:var(--accent); opacity:.7; margin-bottom:24px; }
   .statement p{
     font-family:'Fraunces', serif; font-weight:300; font-style:italic;
-    font-size:clamp(1.4rem, 3.2vw, 2.4rem); line-height:1.5; color:var(--ink);
+    font-size:clamp(1.4rem, 3.2vw, 2.4rem); line-height:1.5; color:var(--sky-deep);
   }
   .statement .credit{
     margin-top:18px; font-family:'Caveat',cursive; font-weight:600; font-size:1.3rem;
@@ -104,10 +104,10 @@
   /* GALLERY */
   .gallery-head{
     padding:4vh 5vw 2vh; display:flex; justify-content:space-between; align-items:baseline;
-    border-top:1px solid rgba(243,236,217,.15);
+    border-top:1px solid #ecdde1;
   }
   .gallery-head h2{ font-size:clamp(1.6rem,4vw,2.6rem); font-weight:400; }
-  .gallery-head span{ font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:rgba(243,236,217,.55); }
+  .gallery-head span{ font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:#8a8378; }
 
   .piece{
     max-width:1180px; margin:0 auto; padding:0 5vw 10vh;
@@ -135,11 +135,11 @@
     opacity:0; transform:translateY(16px); transition:opacity .9s ease .3s, transform .9s ease .3s;
   }
   .piece.in .meta{ opacity:1; transform:translateY(0); }
-  .piece .meta .num{ font-size:0.72rem; letter-spacing:2px; color:rgba(243,236,217,.55); }
-  .piece .meta .title{ font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; color:var(--ink); }
+  .piece .meta .num{ font-size:0.72rem; letter-spacing:2px; color:#8a8378; }
+  .piece .meta .title{ font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; color:var(--sky-deep); }
   .piece .meta .status{
-    font-size:0.64rem; letter-spacing:1.5px; text-transform:uppercase; color:rgba(243,236,217,.55);
-    border:1px solid rgba(243,236,217,.25); padding:5px 12px; border-radius:20px; white-space:nowrap;
+    font-size:0.64rem; letter-spacing:1.5px; text-transform:uppercase; color:#8a8378;
+    border:1px solid #ecdde1; padding:5px 12px; border-radius:20px; white-space:nowrap;
   }
   .piece .meta .status-vendue{ color:var(--accent); border-color:var(--accent); }
   .piece .meta .status-disponible{ color:#6f8f6e; border-color:#6f8f6e; }
@@ -165,12 +165,12 @@
   }
   .mini-dot-wrap{ position:relative; display:flex; align-items:center; justify-content:flex-end; }
   .mini-dot{
-    width:7px; height:7px; border-radius:50%; border:1px solid var(--ink); background:transparent;
+    width:7px; height:7px; border-radius:50%; border:1px solid var(--sky-deep); background:transparent;
     padding:0; cursor:pointer; transition:background .3s ease, transform .3s ease; opacity:.5;
   }
-  .mini-dot.active{ background:var(--accent); border-color:var(--accent); transform:scale(1.5); opacity:1; }
+  .mini-dot.active{ background:var(--sky-deep); border-color:var(--sky-deep); transform:scale(1.5); opacity:1; }
   .mini-dot-tip{
-    position:absolute; right:22px; white-space:nowrap; background:var(--accent); color:var(--sky-deep);
+    position:absolute; right:22px; white-space:nowrap; background:var(--sky-deep); color:#fdfbf7;
     font-family:'Fraunces',serif; font-style:italic; font-size:0.82rem; padding:5px 12px; border-radius:4px;
     opacity:0; pointer-events:none; transform:translateX(6px); transition:opacity .2s ease, transform .2s ease;
   }
@@ -180,15 +180,15 @@
 
   /* ABOUT */
   .about{
-    background:var(--cloud); color:var(--sky-deep); padding:16vh 5vw; margin-top:8vh;
+    background:var(--sky-deep); color:#eef2f4; padding:16vh 5vw; margin-top:8vh;
   }
   .about-grid{
     max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1.3fr; gap:8vw; align-items:center;
   }
-  .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; color:var(--sky-deep); }
-  .about h2 em{ color:var(--accent2); font-style:italic; }
-  .about p{ font-size:1rem; line-height:1.85; color:var(--sky-deep); opacity:.85; max-width:46ch; }
-  .about .sig{ margin-top:30px; font-family:'Caveat',cursive; font-weight:600; font-size:1.8rem; color:var(--accent); }
+  .about h2{ font-size:clamp(2rem,4.5vw,3.2rem); font-weight:400; line-height:1.05; }
+  .about h2 em{ color:var(--accent); font-style:italic; }
+  .about p{ font-size:1rem; line-height:1.85; color:#cbd0d9; max-width:46ch; }
+  .about .sig{ margin-top:30px; font-family:'Caveat',cursive; font-weight:600; font-size:1.8rem; color:var(--accent2); }
 
   @media (max-width: 760px){
     .about-grid{ grid-template-columns:1fr; gap:6vh; }
@@ -201,10 +201,10 @@
   footer h2{ font-size:clamp(1.8rem,5vw,3.4rem); font-weight:400; margin-bottom:28px; }
   footer a.mail{
     display:inline-block; font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem;
-    color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:4px;
+    color:var(--sky-deep); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:4px;
   }
   footer .foot-meta{
-    margin-top:60px; font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:rgba(243,236,217,.55);
+    margin-top:60px; font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:#8a8378;
   }
 </style>
 </head>
