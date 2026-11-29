@@ -45,6 +45,9 @@
     background:var(--paper); mix-blend-mode:difference; pointer-events:none;
     z-index:999; transform:translate(-50%,-50%); transition:width .25s,height .25s;
   }
+  @media (hover:none), (pointer:coarse){
+    #dot{ display:none; }
+  }
 
   nav{
     position:fixed; top:0; left:0; right:0; z-index:200;
