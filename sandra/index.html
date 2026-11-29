@@ -114,6 +114,7 @@
   }
   .piece.wide .frame{ aspect-ratio:16/10; }
   .piece.pano .frame{ aspect-ratio:2.1/1; }
+  .piece.xpano .frame{ aspect-ratio:2.7/1; }
   .piece.tall .frame{ aspect-ratio:3/4; max-width:620px; margin:0 auto; }
   .piece img{
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
@@ -273,15 +274,15 @@
   // statut: "Vendue" / "Disponible" / "Sur commande" / null (= pas de badge).
   // ---------------------------------------------------------------
   const OEUVRES = [
-    { num:'01', medium:'Huile sur toile',     titre:'Ciel de traîne',            img:'images/oeuvre-01.jpg',          cls:'',     dimensions:null, statut:'Vendue' },
-    { num:'02', medium:'Huile sur toile',     titre:'Horizon vert',              img:'images/oeuvre-02.jpg',          cls:'',     dimensions:null, statut:'Vendue' },
-    { num:'03', medium:'Huile sur toile',     titre:'Colonne de nuages',         img:'images/oeuvre-03.jpg',          cls:'tall', dimensions:null, statut:'Vendue' },
-    { num:'04', medium:'Huile sur toile',     titre:'Vol au-dessus des vagues',  img:'images/oeuvre-04.jpg',          cls:'wide', dimensions:null, statut:'Vendue' },
-    { num:'05', medium:'Huile sur toile',     titre:"Fenêtre sur l'orage",       img:'images/oeuvre-05.jpg',          cls:'wide', dimensions:null, statut:'Vendue' },
-    { num:'06', medium:'Huile sur toile',     titre:'Grand bleu',                img:'images/oeuvre-06.jpg',          cls:'pano', dimensions:null, statut:'Vendue' },
-    { num:'07', medium:'Huile sur toile',     titre:'Étoile sur la baie',        img:'images/oeuvre-07.jpg',          cls:'tall', dimensions:null, statut:'Vendue' },
-    { num:'08', medium:'Huile sur toile',     titre:'Aube rose',                 img:'images/oeuvre-09.jpg',          cls:'',     dimensions:null, statut:'Vendue' },
-    { num:'09', medium:'Aquarelle & encre',   titre:'Carapace',                  img:'images/oeuvre-08-aquarelle.jpg',cls:'tall', dimensions:null, statut:'Vendue' },
+    { num:'01', medium:'Huile sur toile',     titre:'Ciel de traîne',            img:'images/oeuvre-01.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
+    { num:'02', medium:'Huile sur toile',     titre:'Horizon vert',              img:'images/oeuvre-02.jpg',          cls:'',      dimensions:null, statut:'Vendue' },
+    { num:'03', medium:'Huile sur toile',     titre:'Colonne de nuages',         img:'images/oeuvre-03.jpg',          cls:'tall',  dimensions:null, statut:'Vendue' },
+    { num:'04', medium:'Huile sur toile',     titre:'Vol au-dessus des vagues',  img:'images/oeuvre-04.jpg',          cls:'xpano', dimensions:null, statut:'Vendue' },
+    { num:'05', medium:'Huile sur toile',     titre:"Fenêtre sur l'orage",       img:'images/oeuvre-05.jpg',          cls:'pano',  dimensions:null, statut:'Vendue' },
+    { num:'06', medium:'Huile sur toile',     titre:'Grand bleu',                img:'images/oeuvre-06.jpg',          cls:'xpano', dimensions:null, statut:'Vendue' },
+    { num:'07', medium:'Huile sur toile',     titre:'Étoile sur la baie',        img:'images/oeuvre-07.jpg',          cls:'tall',  dimensions:null, statut:'Vendue' },
+    { num:'08', medium:'Huile sur toile',     titre:'Aube rose',                 img:'images/oeuvre-09.jpg',          cls:'',      dimensions:null, statut:'Vendue' },
+    { num:'09', medium:'Aquarelle & encre',   titre:'Carapace',                  img:'images/oeuvre-08-aquarelle.jpg',cls:'tall',  dimensions:null, statut:'Vendue' },
   ];
 
   // render gallery from OEUVRES
