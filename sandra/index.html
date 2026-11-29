@@ -99,22 +99,30 @@
   .gallery-head span{ font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:#8a8378; }
 
   .piece{
-    position:relative; width:100%; overflow:hidden;
-    opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1s ease;
+    max-width:1180px; margin:0 auto; padding:0 5vw 10vh;
+    opacity:0; transform:translateY(50px); transition:opacity 1s ease, transform 1s ease;
   }
   .piece.in{ opacity:1; transform:translateY(0); }
-  .piece img{
-    width:100%; display:block; transition:transform 1.4s cubic-bezier(.2,.7,.2,1);
+  .piece .frame{
+    position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
+    border-radius:3px; box-shadow:0 30px 60px -20px rgba(20,30,40,.25);
+    background:#e4ded2;
   }
-  .piece:hover img{ transform:scale(1.035); }
+  .piece.wide .frame{ aspect-ratio:16/10; }
+  .piece.pano .frame{ aspect-ratio:2.1/1; }
+  .piece.tall .frame{ aspect-ratio:3/4; max-width:620px; margin:0 auto; }
+  .piece img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    display:block; transition:transform 1.6s cubic-bezier(.2,.7,.2,1);
+    image-rendering:-webkit-optimize-contrast;
+  }
+  .piece:hover img{ transform:scale(1.015); }
   .piece .meta{
-    padding:22px 5vw 60px; display:flex; justify-content:space-between; align-items:baseline;
+    padding-top:20px; display:flex; justify-content:space-between; align-items:baseline;
     flex-wrap:wrap; gap:8px;
   }
   .piece .meta .num{ font-size:0.72rem; letter-spacing:2px; color:#8a8378; }
   .piece .meta .title{ font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; color:var(--sky-deep); }
-
-  .piece.wide img{ max-height:88vh; object-fit:cover; }
 
   /* ABOUT */
   .about{
@@ -180,48 +188,48 @@
     <span>09 pièces</span>
   </div>
 
-  <div class="piece wide" data-title="Ciel de traîne" data-num="01">
-    <img src="images/oeuvre-01.jpg" loading="lazy" alt="Ciel de traîne, huile sur toile">
+  <div class="piece" data-title="Ciel de traîne" data-num="01">
+    <div class="frame"><img src="images/oeuvre-01.jpg" loading="lazy" alt="Ciel de traîne, huile sur toile"></div>
     <div class="meta"><span class="num">01 — Huile sur toile</span><span class="title">Ciel de traîne</span></div>
   </div>
 
   <div class="piece" data-title="Horizon vert" data-num="02">
-    <img src="images/oeuvre-02.jpg" loading="lazy" alt="Horizon vert, huile sur toile">
+    <div class="frame"><img src="images/oeuvre-02.jpg" loading="lazy" alt="Horizon vert, huile sur toile"></div>
     <div class="meta"><span class="num">02 — Huile sur toile</span><span class="title">Horizon vert</span></div>
   </div>
 
-  <div class="piece wide" data-title="Colonne de nuages" data-num="03">
-    <img src="images/oeuvre-03.jpg" loading="lazy" alt="Colonne de nuages, huile sur toile">
+  <div class="piece tall" data-title="Colonne de nuages" data-num="03">
+    <div class="frame"><img src="images/oeuvre-03.jpg" loading="lazy" alt="Colonne de nuages, huile sur toile"></div>
     <div class="meta"><span class="num">03 — Huile sur toile</span><span class="title">Colonne de nuages</span></div>
   </div>
 
   <div class="piece wide" data-title="Vol au-dessus des vagues" data-num="04">
-    <img src="images/oeuvre-04.jpg" loading="lazy" alt="Vol au-dessus des vagues, huile sur toile">
+    <div class="frame"><img src="images/oeuvre-04.jpg" loading="lazy" alt="Vol au-dessus des vagues, huile sur toile"></div>
     <div class="meta"><span class="num">04 — Huile sur toile</span><span class="title">Vol au-dessus des vagues</span></div>
   </div>
 
   <div class="piece wide" data-title="Fenêtre sur l'orage" data-num="05">
-    <img src="images/oeuvre-05.jpg" loading="lazy" alt="Fenêtre sur l'orage, huile sur toile">
+    <div class="frame"><img src="images/oeuvre-05.jpg" loading="lazy" alt="Fenêtre sur l'orage, huile sur toile"></div>
     <div class="meta"><span class="num">05 — Huile sur toile</span><span class="title">Fenêtre sur l'orage</span></div>
   </div>
 
-  <div class="piece wide" data-title="Grand bleu" data-num="06">
-    <img src="images/oeuvre-06.jpg" loading="lazy" alt="Grand bleu, huile sur toile">
+  <div class="piece pano" data-title="Grand bleu" data-num="06">
+    <div class="frame"><img src="images/oeuvre-06.jpg" loading="lazy" alt="Grand bleu, huile sur toile"></div>
     <div class="meta"><span class="num">06 — Huile sur toile</span><span class="title">Grand bleu</span></div>
   </div>
 
-  <div class="piece wide" data-title="Étoile sur la baie" data-num="07">
-    <img src="images/oeuvre-07.jpg" loading="lazy" alt="Étoile sur la baie, huile sur toile">
+  <div class="piece tall" data-title="Étoile sur la baie" data-num="07">
+    <div class="frame"><img src="images/oeuvre-07.jpg" loading="lazy" alt="Étoile sur la baie, huile sur toile"></div>
     <div class="meta"><span class="num">07 — Huile sur toile</span><span class="title">Étoile sur la baie</span></div>
   </div>
 
   <div class="piece" data-title="Aube rose" data-num="08">
-    <img src="images/oeuvre-09.jpg" loading="lazy" alt="Aube rose, huile sur toile">
+    <div class="frame"><img src="images/oeuvre-09.jpg" loading="lazy" alt="Aube rose, huile sur toile"></div>
     <div class="meta"><span class="num">08 — Huile sur toile</span><span class="title">Aube rose</span></div>
   </div>
 
-  <div class="piece" data-title="Carapace" data-num="09">
-    <img src="images/oeuvre-08-aquarelle.jpg" loading="lazy" alt="Carapace, aquarelle et encre">
+  <div class="piece tall" data-title="Carapace" data-num="09">
+    <div class="frame"><img src="images/oeuvre-08-aquarelle.jpg" loading="lazy" alt="Carapace, aquarelle et encre"></div>
     <div class="meta"><span class="num">09 — Aquarelle &amp; encre</span><span class="title">Carapace</span></div>
   </div>
 </section>
