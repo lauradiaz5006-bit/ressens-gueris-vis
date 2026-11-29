@@ -37,12 +37,16 @@
   }
 
   nav{
-    position:fixed; top:0; left:0; right:0; z-index:100;
+    position:fixed; top:0; left:0; right:0; z-index:200;
     display:flex; justify-content:space-between; align-items:center;
-    padding:28px 5vw; mix-blend-mode:difference;
+    padding:24px 5vw; background:linear-gradient(to bottom, rgba(14,22,30,.6), rgba(14,22,30,0));
+    transition:background .4s ease, box-shadow .4s ease, padding .3s ease;
   }
-  nav .wordmark{ color:#fff; font-family:'Fraunces', serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase;}
-  nav a{ color:#fff; text-decoration:none; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; margin-left:28px;}
+  nav .wordmark{ color:#fff; font-family:'Fraunces', serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase; transition:color .4s ease;}
+  nav a{ color:#fff; text-decoration:none; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; margin-left:28px; transition:color .4s ease, opacity .2s ease;}
+  nav a:hover{ opacity:.6; }
+  nav.scrolled{ background:rgba(246,243,238,.92); backdrop-filter:blur(8px); box-shadow:0 1px 0 rgba(27,36,48,.08); padding:16px 5vw; }
+  nav.scrolled .wordmark, nav.scrolled a{ color:var(--sky-deep); }
 
   /* HERO */
   .hero{
@@ -118,11 +122,45 @@
   }
   .piece:hover img{ transform:scale(1.015); }
   .piece .meta{
-    padding-top:20px; display:flex; justify-content:space-between; align-items:baseline;
+    padding-top:20px; display:flex; justify-content:space-between; align-items:center;
     flex-wrap:wrap; gap:8px;
+    opacity:0; transform:translateY(16px); transition:opacity .9s ease .3s, transform .9s ease .3s;
   }
+  .piece.in .meta{ opacity:1; transform:translateY(0); }
   .piece .meta .num{ font-size:0.72rem; letter-spacing:2px; color:#8a8378; }
   .piece .meta .title{ font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; color:var(--sky-deep); }
+  .piece .meta .status{
+    font-size:0.68rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent);
+    border:1px solid var(--accent); padding:5px 12px; border-radius:20px; white-space:nowrap;
+    text-decoration:none; display:inline-block; transition:background .25s ease, color .25s ease;
+  }
+  .piece .meta .status:hover{ background:var(--accent); color:#fff; }
+  .piece .frame{ cursor:zoom-in; }
+
+  /* LIGHTBOX */
+  #lightbox{
+    position:fixed; inset:0; z-index:500; background:rgba(14,18,22,.96);
+    display:flex; align-items:center; justify-content:center; padding:5vh 5vw;
+    opacity:0; pointer-events:none; transition:opacity .35s ease;
+  }
+  #lightbox.open{ opacity:1; pointer-events:all; }
+  #lightbox img{ max-width:100%; max-height:92vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  #lightboxClose{
+    position:absolute; top:24px; right:5vw; background:none; border:none; color:#fdfbf7;
+    font-size:2.2rem; line-height:1; cursor:pointer; font-family:'Inter',sans-serif; font-weight:300;
+  }
+
+  /* MINI NAV (dots) */
+  #miniNav{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%); z-index:150;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .mini-dot{
+    width:7px; height:7px; border-radius:50%; border:1px solid var(--sky-deep); background:transparent;
+    padding:0; cursor:pointer; transition:background .3s ease, transform .3s ease; opacity:.5;
+  }
+  .mini-dot.active{ background:var(--sky-deep); transform:scale(1.5); opacity:1; }
+  @media (max-width:760px){ #miniNav{ display:none; } }
 
   /* ABOUT */
   .about{
@@ -190,47 +228,47 @@
 
   <div class="piece" data-title="Ciel de traîne" data-num="01">
     <div class="frame"><img src="images/oeuvre-01.jpg" loading="lazy" alt="Ciel de traîne, huile sur toile"></div>
-    <div class="meta"><span class="num">01 — Huile sur toile</span><span class="title">Ciel de traîne</span></div>
+    <div class="meta"><span class="num">01 — Huile sur toile</span><span class="title">Ciel de traîne</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece" data-title="Horizon vert" data-num="02">
     <div class="frame"><img src="images/oeuvre-02.jpg" loading="lazy" alt="Horizon vert, huile sur toile"></div>
-    <div class="meta"><span class="num">02 — Huile sur toile</span><span class="title">Horizon vert</span></div>
+    <div class="meta"><span class="num">02 — Huile sur toile</span><span class="title">Horizon vert</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece tall" data-title="Colonne de nuages" data-num="03">
     <div class="frame"><img src="images/oeuvre-03.jpg" loading="lazy" alt="Colonne de nuages, huile sur toile"></div>
-    <div class="meta"><span class="num">03 — Huile sur toile</span><span class="title">Colonne de nuages</span></div>
+    <div class="meta"><span class="num">03 — Huile sur toile</span><span class="title">Colonne de nuages</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece wide" data-title="Vol au-dessus des vagues" data-num="04">
     <div class="frame"><img src="images/oeuvre-04.jpg" loading="lazy" alt="Vol au-dessus des vagues, huile sur toile"></div>
-    <div class="meta"><span class="num">04 — Huile sur toile</span><span class="title">Vol au-dessus des vagues</span></div>
+    <div class="meta"><span class="num">04 — Huile sur toile</span><span class="title">Vol au-dessus des vagues</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece wide" data-title="Fenêtre sur l'orage" data-num="05">
     <div class="frame"><img src="images/oeuvre-05.jpg" loading="lazy" alt="Fenêtre sur l'orage, huile sur toile"></div>
-    <div class="meta"><span class="num">05 — Huile sur toile</span><span class="title">Fenêtre sur l'orage</span></div>
+    <div class="meta"><span class="num">05 — Huile sur toile</span><span class="title">Fenêtre sur l'orage</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece pano" data-title="Grand bleu" data-num="06">
     <div class="frame"><img src="images/oeuvre-06.jpg" loading="lazy" alt="Grand bleu, huile sur toile"></div>
-    <div class="meta"><span class="num">06 — Huile sur toile</span><span class="title">Grand bleu</span></div>
+    <div class="meta"><span class="num">06 — Huile sur toile</span><span class="title">Grand bleu</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece tall" data-title="Étoile sur la baie" data-num="07">
     <div class="frame"><img src="images/oeuvre-07.jpg" loading="lazy" alt="Étoile sur la baie, huile sur toile"></div>
-    <div class="meta"><span class="num">07 — Huile sur toile</span><span class="title">Étoile sur la baie</span></div>
+    <div class="meta"><span class="num">07 — Huile sur toile</span><span class="title">Étoile sur la baie</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece" data-title="Aube rose" data-num="08">
     <div class="frame"><img src="images/oeuvre-09.jpg" loading="lazy" alt="Aube rose, huile sur toile"></div>
-    <div class="meta"><span class="num">08 — Huile sur toile</span><span class="title">Aube rose</span></div>
+    <div class="meta"><span class="num">08 — Huile sur toile</span><span class="title">Aube rose</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 
   <div class="piece tall" data-title="Carapace" data-num="09">
     <div class="frame"><img src="images/oeuvre-08-aquarelle.jpg" loading="lazy" alt="Carapace, aquarelle et encre"></div>
-    <div class="meta"><span class="num">09 — Aquarelle &amp; encre</span><span class="title">Carapace</span></div>
+    <div class="meta"><span class="num">09 — Aquarelle &amp; encre</span><span class="title">Carapace</span><a class="status" href="mailto:sandra.caplain@sfr.fr?subject=Une%20toile">Sur demande</a></div>
   </div>
 </section>
 
@@ -252,6 +290,13 @@
   <div class="foot-meta">Sandra Caplain — Peintures originales</div>
 </footer>
 
+<div id="lightbox">
+  <button id="lightboxClose" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<div id="miniNav"></div>
+
 <script>
   // cursor dot
   const dot = document.getElementById('dot');
@@ -259,18 +304,65 @@
     dot.style.left = e.clientX + 'px';
     dot.style.top = e.clientY + 'px';
   });
-  document.querySelectorAll('a, .piece').forEach(el=>{
+  document.querySelectorAll('a, .piece, .frame').forEach(el=>{
     el.addEventListener('mouseenter', ()=>{ dot.style.width='34px'; dot.style.height='34px'; });
     el.addEventListener('mouseleave', ()=>{ dot.style.width='10px'; dot.style.height='10px'; });
   });
 
-  // reveal on scroll
+  // nav solid background once scrolled
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive:true});
+
+  // reveal on scroll (staggers title/meta via CSS transition-delay already on .meta)
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(en=>{
       if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
     });
   }, {threshold:0.15});
   document.querySelectorAll('.piece').forEach(p=>io.observe(p));
+
+  // lightbox zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.piece .frame img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e=>{ if(e.target === lightbox) closeLightbox(); });
+  window.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLightbox(); });
+
+  // mini side nav — one dot per piece, jump + active highlight
+  const pieces = document.querySelectorAll('.piece');
+  const miniNav = document.getElementById('miniNav');
+  pieces.forEach((p, i)=>{
+    const dotBtn = document.createElement('button');
+    dotBtn.className = 'mini-dot';
+    dotBtn.setAttribute('aria-label', p.dataset.title || ('Oeuvre ' + (i+1)));
+    dotBtn.addEventListener('click', ()=> p.scrollIntoView({behavior:'smooth', block:'center'}));
+    miniNav.appendChild(dotBtn);
+  });
+  const miniDots = document.querySelectorAll('.mini-dot');
+  const navIo = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      const idx = Array.from(pieces).indexOf(en.target);
+      if(en.isIntersecting && idx > -1){
+        miniDots.forEach(d=>d.classList.remove('active'));
+        miniDots[idx].classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  pieces.forEach(p=>navIo.observe(p));
 </script>
 
 </body>
