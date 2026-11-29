@@ -199,7 +199,23 @@
 
   /* ───── Le départ ───── */
   var merci = (location.search.match(/[?&]merci=([a-z0-9]{16})/) || [])[1];
-  if (merci) { try { localStorage.removeItem(CLE); } catch (e) {} var m = document.getElementById('bq-merci'); if (m) m.hidden = false; }
+  if (merci) {
+    try { localStorage.removeItem(CLE); } catch (e) {}
+    var m = document.getElementById('bq-merci'); if (m) m.hidden = false;
+    fetch('https://qsvzzkjtjsznfntahvvh.supabase.co/rest/v1/rpc/commande_merci', { method: 'POST', headers: { apikey: 'sb_publishable_6iEVxXmtB_u1hJ6mPS9fNg_CJhLjYkg', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ref: merci }) })
+      .then(function (r) { return r.json(); }).then(function (c) {
+        if (!m || !c || !c.num) return;
+        var e = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); };
+        var lignes = (c.lignes || []).map(function (l) { var q = Number(l.q) || 1; return '<li><span>' + (q > 1 ? q + ' × ' : '') + e(l.nom) + (l.detail ? ' <small>(' + e(l.detail) + ')</small>' : '') + '</span><b>' + eur(l.prix * q) + '</b></li>'; }).join('');
+        var adr = [c.nom, (c.ligne1 || '') + (c.ligne2 ? ', ' + c.ligne2 : ''), ((c.code_postal || '') + ' ' + (c.ville || '')).trim()].filter(function (x) { return String(x || '').trim(); }).join(' · ');
+        m.innerHTML = '<h2>Merci pour ta commande</h2><p><b>Commande n° ' + e(c.num) + '</b>' + (c.payee ? ' · paiement bien reçu' : ' · paiement en cours de confirmation') + '</p>' +
+          '<ul class="bq-recap">' + lignes + '<li class="bq-recap-total"><span>Total payé, livraison offerte</span><b>' + eur(c.total) + '</b></li></ul>' +
+          (adr ? '<p><b>Livraison à</b> ' + e(adr) + '</p>' : '') +
+          '<p>Ton colis part par DPD à ton adresse. Tu reçois un e-mail de confirmation, puis un autre avec le numéro de suivi dès l’expédition.</p>' +
+          '<p><a class="btn btn-plein" href="login.html#commandes">Suivre ma commande dans mon espace</a></p>' +
+          '<p><small>Dans ton espace, connecte-toi avec l’adresse e-mail utilisée pour le paiement (compte gratuit si tu n’en as pas).</small></p>';
+      }).catch(function () {});
+  }
   majCompteur();
   fetch(PUB + 'catalogue.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) {
     /* Mugs : seulement ceux qui ont une belle photo (mise en scène), à la place de celle de Gelato */
