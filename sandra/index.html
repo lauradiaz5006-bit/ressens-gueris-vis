@@ -168,6 +168,25 @@
   .piece .meta .status-vendue{ color:var(--accent); border-color:var(--accent); }
   .piece .meta .status-disponible{ color:#6f8f6e; border-color:#6f8f6e; }
   .piece .frame{ cursor:zoom-in; }
+  .piece .actions{ display:flex; gap:14px; align-items:center; }
+  .piece .actions button{
+    display:flex; align-items:center; gap:6px; background:none; border:none; cursor:pointer;
+    font-family:'Inter',sans-serif; font-size:0.78rem; color:#8a8378; padding:6px 4px;
+  }
+  .piece .actions button svg{ width:18px; height:18px; stroke:#8a8378; fill:none; stroke-width:1.6; transition:stroke .2s, fill .2s, transform .2s; }
+  .piece .actions .like.liked svg{ fill:var(--accent2); stroke:var(--accent2); transform:scale(1.12); }
+  .piece .actions .like.liked{ color:var(--accent2); }
+  .piece .actions button:hover svg{ stroke:var(--sky-deep); }
+  .share-menu{
+    position:absolute; z-index:40; background:var(--paper); border-radius:10px;
+    box-shadow:0 12px 32px rgba(20,30,40,.2); padding:8px; display:none; flex-direction:column; min-width:170px;
+  }
+  .share-menu.open{ display:flex; }
+  .share-menu a, .share-menu button{
+    display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:6px; border:none; background:none;
+    font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--sky-deep); text-decoration:none; cursor:pointer; text-align:left;
+  }
+  .share-menu a:hover, .share-menu button:hover{ background:var(--cloud); }
 
   /* LIGHTBOX */
   #lightbox{
@@ -376,15 +395,85 @@
     metaBits[0] += ` · ${o.dimensions || '—'}`;
     const statusHtml = o.statut ? `<span class="status status-${o.statut.toLowerCase()}">${o.statut}</span>` : '';
 
+    const slug = o.titre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    piece.id = 'oeuvre-' + slug;
+
     piece.innerHTML = `
       <div class="frame"><img src="${o.img}" loading="lazy" alt="${o.titre}, ${o.medium.toLowerCase()}"></div>
       <div class="meta">
         <span class="num">${metaBits[0]}</span>
         <span class="title">${o.titre}</span>
         ${statusHtml}
+        <div class="actions">
+          <button class="like" data-key="like-${slug}" title="J'aime" aria-label="J'aime">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 8.2 2.3 5 5.8 5c2 0 3.4 1 4.2 2.3C10.8 6 12.2 5 14.2 5c3.5 0 5.3 3.2 3.8 6.7C19.5 16.3 12 21 12 21z"/></svg>
+          </button>
+          <button class="share" data-title="${o.titre}" data-id="oeuvre-${slug}" data-img="${o.img}" title="Partager" aria-label="Partager">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7 15.7 6.6M8.3 13.3l7.4 4.1"/></svg>
+          </button>
+        </div>
       </div>`;
     galleryEl.appendChild(piece);
   });
+
+  // like + share actions
+  (function(){
+    let activeMenu = null;
+    function closeMenu(){ if(activeMenu){ activeMenu.remove(); activeMenu = null; } }
+    document.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('.piece .like').forEach(btn=>{
+      const key = btn.dataset.key;
+      try{ if(localStorage.getItem(key)) btn.classList.add('liked'); }catch(e){}
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        const liked = btn.classList.toggle('liked');
+        try{ liked ? localStorage.setItem(key,'1') : localStorage.removeItem(key); }catch(e){}
+      });
+    });
+
+    document.querySelectorAll('.piece .share').forEach(btn=>{
+      btn.addEventListener('click', async e=>{
+        e.stopPropagation();
+        const url = location.origin + location.pathname + '#' + btn.dataset.id;
+        const title = `${btn.dataset.title} — Sandra Caplain, peintre`;
+        if(navigator.share){
+          try{
+            const imgUrl = location.origin + location.pathname.replace(/[^/]*$/,'') + btn.dataset.img;
+            const res = await fetch(imgUrl);
+            const blob = await res.blob();
+            const file = new File([blob], btn.dataset.img.split('/').pop(), { type: blob.type });
+            if(navigator.canShare && navigator.canShare({ files:[file] })){
+              await navigator.share({ title, url, files:[file] });
+            } else {
+              await navigator.share({ title, url });
+            }
+          }catch(err){
+            try{ await navigator.share({ title, url }); }catch(e2){}
+          }
+          return;
+        }
+        closeMenu();
+        const menu = document.createElement('div');
+        menu.className = 'share-menu open';
+        menu.innerHTML = `
+          <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Partager sur Facebook</a>
+          <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(title+' '+url)}">Partager sur WhatsApp</a>
+          <button type="button" class="copy">Copier le lien</button>`;
+        document.body.appendChild(menu);
+        const r = btn.getBoundingClientRect();
+        menu.style.top = (window.scrollY + r.bottom + 6) + 'px';
+        menu.style.left = Math.min(window.scrollX + r.left, window.innerWidth - 190) + 'px';
+        activeMenu = menu;
+        menu.addEventListener('click', ev=>ev.stopPropagation());
+        menu.querySelector('.copy').addEventListener('click', ()=>{
+          navigator.clipboard?.writeText(url);
+          menu.querySelector('.copy').textContent = 'Lien copié !';
+          setTimeout(closeMenu, 900);
+        });
+      });
+    });
+  })();
 
   // cursor dot
   const dot = document.getElementById('dot');
