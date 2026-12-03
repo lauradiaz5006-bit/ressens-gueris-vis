@@ -89,6 +89,10 @@ for (const f of L) {
   const LG = lignee(f);
   const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'Article', headline: `Prénom ${f.prenom} en psychogénéalogie : signification et histoire familiale`, description: desc, inLanguage: 'fr', datePublished: '2026-10-07', author: { '@type': 'Organization', name: 'Genesolia' }, publisher: { '@type': 'Organization', name: 'Genesolia' }, url: `https://genesolia.fr/prenoms/${f.slug}.html` }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: LG.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }]);
   const memeLettre = L.filter(x => x.slug[0] === f.slug[0] && x.slug !== f.slug).slice(0, 18);
+  // Prénoms de même origine : voisins cycliques dans le groupe, pour que chaque fiche reçoive des liens (et que Google voie le lien thématique)
+  const groupeO = /incertaine|inconnue/i.test(f.origine) ? [] : L.filter(x => x.origine === f.origine);
+  const iO = groupeO.findIndex(x => x.slug === f.slug), memeOrigine = [];
+  for (let k = 1; k < groupeO.length && memeOrigine.length < 8; k++) memeOrigine.push(groupeO[(iO + k) % groupeO.length]);
   const titreCourt = `Prénom ${f.prenom} : signification, origine et histoire familiale`.length <= 62 ? `Prénom ${f.prenom} : signification, origine et histoire familiale` : `Prénom ${f.prenom} : signification et histoire familiale`;
   const fil = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://genesolia.fr/' }, { '@type': 'ListItem', position: 2, name: 'Prénoms', item: 'https://genesolia.fr/prenoms.html' }, { '@type': 'ListItem', position: 3, name: `Le prénom ${f.prenom} en psychogénéalogie`, item: `https://genesolia.fr/prenoms/${f.slug}.html` }] });
   const html = tete(titreCourt, desc, `prenoms/${f.slug}.html`, `  <script type="application/ld+json">${ld}</script>\n  <script type="application/ld+json">${fil}</script>`) + `
@@ -103,6 +107,7 @@ ${(f.approfondir && f.approfondir.length) ? `      <div class="p-bloc"><p class=
 ${LG.html}
 ${P.ORIGINE}
       <div class="p-bloc"><p class="p-etiq">Et ton prénom à toi ?</p><h2>Lire un autre prénom</h2><p>La lecture fonctionne pour tous les prénoms, même les plus rares.</p><div class="p-actions" style="margin-bottom:1.4rem"><a class="btn btn-plein" href="ton-prenom.html">Découvrir mon prénom</a><a class="btn btn-trait" href="prenoms.html">Tous les prénoms</a></div>
+      ${memeOrigine.length ? `<p class="p-note" style="margin-bottom:.6rem">D'autres prénoms d'origine ${esc(f.origine)} :</p><div class="voisins" style="margin-bottom:1.2rem">${memeOrigine.map(x => `<a href="prenoms/${x.slug}.html">${esc(x.prenom)}</a>`).join('')}</div>` : ''}
       ${memeLettre.length ? `<p class="p-note" style="margin-bottom:.6rem">D'autres prénoms en ${f.slug[0].toUpperCase()} :</p><div class="voisins">${memeLettre.map(x => `<a href="prenoms/${x.slug}.html">${esc(x.prenom)}</a>`).join('')}</div>` : ''}</div>
     </div></section>
 ` + pied;
