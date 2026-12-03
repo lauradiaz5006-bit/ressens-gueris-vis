@@ -671,6 +671,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
             '<li><a href="archetype-feminin-test.html">Ton archétype féminin</a></li>' +
             '<li><a href="style-attachement-test.html">Ton style d’attachement</a></li>' +
             '<li><a href="offert.html">Tes cadeaux</a></li>' +
+            '<li><a href="prenoms.html">Les prénoms de A à Z</a></li>' +
             '<li><a href="outils.html">Tous les outils</a></li></ul></div>' +
           '<div><h4>Comprendre</h4><ul>' +
             '<li><a href="blog.html">Les articles</a></li>' +
