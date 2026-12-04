@@ -22,6 +22,7 @@
     .onglets{display:flex;background:var(--nacre);border:1px solid var(--rose);border-radius:999px;padding:4px;margin-bottom:1.4rem}
     .onglets button{flex:1;border:none;background:none;border-radius:999px;padding:.6rem;font:600 .88rem/1 var(--texte);color:var(--prune-doux);cursor:pointer}
     .onglets button[aria-selected="true"]{background:var(--blanc);color:var(--prune);box-shadow:0 2px 8px rgba(107,47,91,.1)}
+    .i-accord{display:flex;gap:.6rem;align-items:flex-start;font-size:.86rem;line-height:1.4;color:var(--prune);margin:.2rem 0 1rem}.i-accord input{margin-top:.2rem;accent-color:#6B2F5B;flex:none}.i-accord a{color:inherit;text-decoration:underline}
     .champ{display:grid;gap:.3rem;margin-bottom:.9rem}
     .champ label{font:600 .8rem/1.2 var(--texte);color:var(--prune)}
     .champ input{width:100%;font:400 1rem/1.3 var(--texte);color:var(--prune);background:var(--nacre);border:1.5px solid var(--rose-fonce);border-radius:12px;padding:.7rem .8rem}
@@ -264,6 +265,7 @@
         <div class="champ"><label for="i-prenom">Prénom ou pseudo</label><input id="i-prenom" type="text" autocomplete="given-name"><span class="aide">Facultatif. Juste pour te dire bonjour.</span></div>
         <div class="champ"><label for="i-email">E-mail</label><input id="i-email" type="email" autocomplete="email" required></div>
         <div class="champ"><label for="i-mdp">Mot de passe</label><div class="mdp"><input id="i-mdp" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="voir" data-voir="i-mdp">Afficher</button></div><span class="aide">10 caractères minimum.</span></div>
+        <label class="i-accord"><input type="checkbox" id="i-accord" checked required><span>J’accepte de recevoir les e-mails de Genesolia : des messages choisis avec soin, utiles, jamais de spam. Je peux me désinscrire à tout moment. <a href="confidentialite.html" target="_blank">Mes données</a></span></label>
         <button class="btn btn-plein valider" type="submit">Créer mon compte</button>
       </form>
 
@@ -637,11 +639,12 @@
       var prenom = $('i-prenom').value.trim(), email = $('i-email').value.trim(), mdp = $('i-mdp').value, f = this;
       if (!emailValide(email)) { message('Indique une adresse e-mail valide.'); return; }
       if (mdp.length < 10) { message('Le mot de passe doit faire au moins 10 caractères.'); return; }
+      if (!$('i-accord').checked) { message('Coche la case pour accepter de recevoir les e-mails de Genesolia : c’est nécessaire pour créer ton compte.'); return; }
       if (!sb) { message(traduire({ message: 'network' })); return; }
       occupe(f, true, 'Création…');
       var vientEssai = retour === 'essai.html';
       try { vientEssai = vientEssai || localStorage.getItem('retour-apres-connexion') === 'essai.html'; } catch (e2) {}
-      var meta = { full_name: prenom }; if (vientEssai) meta.parcours = 'cercle';   /* le lien de confirmation ramène vers l'essai, même ouvert sur un autre appareil */
+      var meta = { full_name: prenom, accord_mails: 'true' }; if (vientEssai) meta.parcours = 'cercle';   /* le lien de confirmation ramène vers l'essai, même ouvert sur un autre appareil */
       sb.auth.signUp({ email: email, password: mdp, options: { data: meta, emailRedirectTo: RETOUR_URL } }).then(function (r) {
         occupe(f, false);
         if (r.error) {
