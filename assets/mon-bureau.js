@@ -207,6 +207,15 @@
      Le plan du site ne sert plus qu'à repérer les pages NOUVELLES ou modifiées depuis moins de 14 jours. */
   var PRIORITE = {
     gen: [
+      /* Ajout 5 déc. 2026 : 8 pages « Explorée, actuellement non indexée » (validation en échec le 01/12), retravaillées (texte visible des tests, parcours en 5 étapes du génosociogramme, nouveaux liens). À redemander en premier, une fois la PR fusionnée. */
+      'https://genesolia.fr/style-attachement-test.html',
+      'https://genesolia.fr/archetype-feminin-test.html',
+      'https://genesolia.fr/genosociogramme-vierge.html',
+      'https://genesolia.fr/exemple-genosociogramme.html',
+      'https://genesolia.fr/histoire-du-calendrier.html',
+      'https://genesolia.fr/prenoms-mayas-calendrier.html',
+      'https://genesolia.fr/nombre-maitre-heritage-familial.html',
+      'https://genesolia.fr/prenoms/audrey.html',
       /* Ajout 27 nov. 2026 : 20 articles enrichis (>2000 mots, sources, FAQ), à redemander en premier */
       'https://genesolia.fr/triangle-familial-enfant-pris-entre-ses-parents.html',
       'https://genesolia.fr/famille-toxique-couper-les-ponts.html',
