@@ -394,7 +394,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
      l'allure d'appli (en-tête court, barre d'onglets en bas, sans pied de page). Installée, tout s'ouvre ainsi.
      « site » : l'appli Genesolia installée sur l'écran d'accueil (barre d'onglets du site, sans pied de page).
      Sinon : le site normal, rien ne change. */
-  var PAGES_CERCLE = ['mon-carnet.html', 'mon-suivi-mois.html', 'mon-suivi.html', 'mon-module.html', 'point-de-depart.html', 'autel-de-saison.html', 'mode-emploi-suivi.html', 'arbre-de-vie-affiche.html', 'mes-seances.html', 'mon-mois.html', 'mon-guide.html', 'cercle.html', 'question-du-mois.html'];
+  var PAGES_CERCLE = ['mon-carnet.html', 'mon-suivi-mois.html', 'mon-suivi.html', 'mon-module.html', 'point-de-depart.html', 'autel-de-saison.html', 'mode-emploi-suivi.html', 'arbre-de-vie-affiche.html', 'mes-seances.html', 'mon-mois.html', 'mon-guide.html', 'cercle.html', 'question-du-mois.html', 'formation.html', 'lettre-du-mois.html', 'lettre-dans-un-an.html'];
   var ESTCERCLE = PAGES_CERCLE.indexOf(page) >= 0;
   /* Pages du Cercle : l'appli proposée à l'installation est Le Cercle (nom, icône ; manifeste cercle.webmanifest dans chaque page) */
   if (ESTCERCLE && !window.GENESOLIA_APPLI) window.GENESOLIA_APPLI = { nom: 'Le Cercle', icone: '/assets/icones/cercle-apple-180.png' };
@@ -477,7 +477,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }, true);
   var ONGLETS = MODE === 'cercle' ? [
     /* L'appli Le Cercle : uniquement les livres du mois, la formation et les audios (l'accueil et « Moi » restent dans l'en-tête) */
-    ['mon-carnet.html', 'carnet', 'Renaissance'], ['mon-suivi-mois.html', 'suivi', 'Libération'], ['mes-seances.html', 'audio', 'Audio']
+    ['mon-carnet.html', 'carnet', 'Renaissance'], ['mon-suivi-mois.html', 'suivi', 'Libération'], ['formation.html', 'formation', 'Formation'], ['mes-seances.html', 'audio', 'Audio']
   ] : [
     ['appli.html', 'maison', 'Accueil'], ['genosociogramme.html', 'arbre', 'Mon arbre'], ['offert.html', 'outils', 'Mes outils'],
     ['mon-suivi.html', 'suivi', 'Mon suivi'], ['login.html', 'moi', 'Mon espace']
