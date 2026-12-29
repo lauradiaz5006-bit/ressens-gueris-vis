@@ -49,7 +49,7 @@
     if (s.famille) h += '<div class="vr-part"><h3>Et dans ta famille ?</h3><p class="vr-copie">' + esc(s.famille) + '</p><button class="vr-copier" type="button" data-copier="' + esc(s.famille) + '">Copier</button><p style="font-size:.84rem;margin-top:.4rem">À envoyer à ta mère, ton père ou ta grand-mère, en changeant les mots si besoin. Seulement si tu te sens en sécurité pour le faire.</p></div>';
     h += '<div class="vr-vote" data-vote="' + esc(s.id) + '"><h3>Ça t’est déjà arrivé ?</h3><div class="vr-vote-bt" role="group" aria-label="Ça t’est déjà arrivé ?">' +
       REPONSES.map(function (r) { return '<button type="button" data-rep="' + r[0] + '" aria-pressed="false">' + r[1] + '</button>'; }).join('') + '</div><div class="vr-resultat" aria-live="polite"></div></div>';
-    h += '<p class="vr-cercle-ligne">Ça se répète encore, et tu veux comprendre pourquoi ? <a href="abonnement.html">Le Cercle</a> t’accompagne chaque mois pour voir ce qui se rejoue et faire autrement. Le 1er mois est offert.</p>';
+    h += '<p class="vr-cercle-ligne">Ça se répète encore, et tu veux comprendre pourquoi ? <a href="abonnement.html">Le Cercle</a> t’accompagne chaque mois pour voir ce qui se rejoue et faire autrement. Cadeau 2027 : il est gratuit.</p>';
     return h;
   }
 

@@ -33,7 +33,7 @@
   function debut() { return debutAcces || new Date(); }
   function etapeEnCours() { return acces ? Math.min(moisDepuis(debut()), 12) : 0; }
   function debloquee(s) { return !!acces && cyclesPermis().indexOf(s.cycle) >= 0 && (etapeDe(s) <= etapeEnCours() || !!ouvertes[s.id]); }
-  function abonner(t) { return '<p class="ms-verrou ms-abonne">' + t + ' <a href="abonnement.html">Tu veux t’abonner ?</a></p>'; }
+  function abonner(t) { return '<p class="ms-verrou ms-abonne">' + t + ' <a href="abonnement.html">Ouvre Le Cercle, gratuit.</a></p>'; }
   function pdV() { return (PD && PD.v) || {}; }
   function pdFait() { return !!pdV().fait; }
   function pdRes() { return pdV().resume || {}; }
@@ -64,8 +64,8 @@
   }
   function etatCycle(cy) {
     if (!acces) return cy === 1 ? '<p class="ms-etat">Tes séances se débloquent une par une, au fil de tes étapes, dès ton entrée dans Le Cercle. <a href="abonnement.html">Découvrir Le Cercle</a></p>'
-      : '<p class="ms-etat">Réservé aux abonné·es du Cercle. <a href="abonnement.html">Tu veux t’abonner ?</a></p>';
-    if (cyclesPermis().indexOf(cy) < 0) return '<p class="ms-etat">Réservé aux abonné·es du Cercle. <a href="abonnement.html">Tu veux t’abonner ?</a></p>';
+      : '<p class="ms-etat">Réservé aux membres du Cercle (gratuit). <a href="abonnement.html">Ouvre Le Cercle, gratuit.</a></p>';
+    if (cyclesPermis().indexOf(cy) < 0) return '<p class="ms-etat">Réservé aux membres du Cercle (gratuit). <a href="abonnement.html">Ouvre Le Cercle, gratuit.</a></p>';
     var et = etapeEnCours(), n = CAT.liste.filter(function (s) { return s.cycle === cy && debloquee(s); }).length, t;
     if (n >= 12) t = 'Tu as débloqué <b>toutes tes séances</b>. Écoute-les aussi souvent que tu veux.';
     else {
@@ -80,8 +80,8 @@
     var cls = 'ms-carte' + (ok ? ' ms-ouverte' : ' ms-fermee') + (!permis ? ' ms-grise' : '') + (toi ? ' ms-toi' : '') + (location.hash === '#seance-' + s.id ? ' ms-cible' : '');
     var action;
     if (ok) action = '<button type="button" class="btn btn-plein" data-ecouter="' + s.id + '">Écouter</button>';
-    else if (!acces) action = s.cycle === 1 ? abonner('Réservée aux membres du Cercle.') : abonner('Réservée aux abonné·es du Cercle.');
-    else if (!permis) action = abonner('Réservée aux abonné·es du Cercle.');
+    else if (!acces) action = s.cycle === 1 ? abonner('Réservée aux membres du Cercle.') : abonner('Réservée aux membres du Cercle (gratuit).');
+    else if (!permis) action = abonner('Réservée aux membres du Cercle (gratuit).');
     else action = '<p class="ms-verrou">Se débloque à ton étape ' + n + ', à partir du ' + dateCourte(plusMois(debut(), n - 1)) + '.</p>';
     return '<article class="' + cls + '" id="seance-' + s.id + '">' +
       (s.image ? '<div class="ms-img"><img src="' + esc(s.image) + '" alt="" loading="lazy" width="800" height="450">' + (ok ? '' : '<span class="ms-cadenas" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>') + '</div>' : '') +
@@ -96,7 +96,7 @@
     var h = '<header class="ms-tete"><p class="ms-sur">Le Cercle</p><h1>Mes séances</h1>' +
       '<p>Tes séances audio se débloquent une par une, au fil de ton avancée : à chaque nouvelle étape, une nouvelle séance s’ouvre dans chaque cycle. Elles restent à toi tant que tu es membre, pour les écouter aussi souvent que tu veux.</p></header>';
     if (!user) h += '<section class="ms-encadre"><h2>Connecte-toi pour retrouver tes séances</h2><p><a class="btn btn-plein" href="login.html">Me connecter</a></p></section>';
-    else if (!acces) h += '<section class="ms-encadre"><h2>Tes séances arrivent avec Le Cercle</h2><p>Les séances audio font partie de l’abonnement au Cercle : la première se débloque dès ton entrée, puis une nouvelle à chaque étape. Tu peux les découvrir ci-dessous.</p><p><a class="btn btn-plein" href="abonnement.html">Tu veux t’abonner ?</a></p></section>';
+    else if (!acces) h += '<section class="ms-encadre"><h2>Tes séances arrivent avec Le Cercle</h2><p>Les séances audio font partie du Cercle, gratuit : la première se débloque dès ton entrée, puis une nouvelle à chaque étape. Tu peux les découvrir ci-dessous.</p><p><a class="btn btn-plein" href="abonnement.html">Ouvre Le Cercle, gratuit.</a></p></section>';
     /* plus d'encadré « Ce que tu veux travailler » : les séances suivent les étapes, il n'y a pas de choix à faire */
     if (!base) h += '<p class="ms-note ms-attente">Tes séances ne se chargent pas pour l’instant. Recharge la page, et si ça continue écris-nous à contact@genesolia.fr.</p>';
     /* d'abord les séances débloquées (la plus récente en premier), puis, cycle par cycle, celles qui arrivent */

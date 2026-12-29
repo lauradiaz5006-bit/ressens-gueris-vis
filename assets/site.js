@@ -298,7 +298,7 @@ window.GENESOLIA_STRIPE = {
 /* ===== TOUT EST GRATUIT (décision du 29/12/2026) =====
    true : Le Cercle, Ma spirale, les livrets et les analyses sont ouverts à toute personne connectée, sans paiement.
    Pour revenir en arrière : mettre false (les offres et les liens Stripe plus haut n'ont pas été supprimés). */
-window.GENESOLIA_GRATUIT = true;
+window.GENESOLIA_GRATUIT = true;   /* sauf : l'arbre (rapport, arbres en plus, arbre à encadrer, posters imprimés) et l'Espace pro restent payants */
 
 window.GENESOLIA_PRODUITS = {
   numerologie:   { payant: false, prix: '12 €', nom: 'ton livret de numérologie', inclus: ['30 pages sur tes nombres', 'Ton chemin de vie, tes cycles et tes défis', 'À garder, imprimer ou offrir'] },
@@ -323,7 +323,7 @@ window.GENESOLIA_ESSAI = { actif: false, jours: 30, depuis: '2026-11-01' };
    Fichier pour l'imprimeur (normes Gelato) : PDF avec 4 mm de fond perdu (mm = taille du PDF), largeur en pixels :
    A4 en 300 dpi, A3 en 250 dpi (au-delà, les iPhone ne savent pas fabriquer l'image). */
 window.GENESOLIA_IMPRESSION = {
-  actif: false,   /* boutique cachée (29/12/2026) */
+  actif: true,
   ouverture: '2026-11-01',   /* avant cette date : « Bientôt disponible », sans commande (test possible avec ?test-impression dans l'adresse) */
   livraison: 'Livré en 3 à 7 jours ouvrés, livraison comprise, en France métropolitaine',
   formats: [
@@ -883,7 +883,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var bandeau = document.createElement('div');
     bandeau.className = 'annonce annonce-cercle';
     bandeau.innerHTML =
-      '<a href="abonnement.html"><img class="annonce-livret" src="/assets/cercle/couv-renaissance-petite.webp" width="62" height="88" alt=""><span class="annonce-texte"><span class="annonce-pastille">Le Cercle</span> Et si ce qui se répète dans ta vie s’arrêtait enfin ? <u>C’est gratuit, sans </u><span style="white-space:nowrap"><u>carte</u><svg class="annonce-chevron" viewBox="0 0 10 16" width="8" height="12" aria-hidden="true" style="display:inline-block;margin-left:.4em;vertical-align:-1px"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>' +
+      '<a href="abonnement.html"><img class="annonce-livret" src="/assets/cercle/couv-renaissance-petite.webp" width="62" height="88" alt=""><span class="annonce-texte"><span class="annonce-pastille">Le Cercle</span> Et si ce qui se répète dans ta vie s’arrêtait enfin ? <u>Cadeau 2027 : gratuit, sans </u><span style="white-space:nowrap"><u>carte</u><svg class="annonce-chevron" viewBox="0 0 10 16" width="8" height="12" aria-hidden="true" style="display:inline-block;margin-left:.4em;vertical-align:-1px"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>' +
       '<button type="button" aria-label="Fermer l\'annonce">×</button>';
     bandeau.querySelector('button').addEventListener('click', function () {
       bandeau.remove();
@@ -1514,7 +1514,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         var tout = (r[1] || []).some(function (a) { return (a.offre === 'abonnement' || a.offre === 'offert' || a.offre === 'cercle' || a.offre === 'admin') && new Date(a.valide_jusqu) > new Date(); });   /* 'admin' : la propriétaire (relecture), membre comme 'offert' */
         var pass = (r[1] || []).some(function (a) { return a.offre === 'pass' && new Date(a.valide_jusqu) > new Date(); });   /* le Pass : livrets et analyses, sans le parcours du Cercle */
         var admin = (r[1] || []).some(function (a) { return a.offre === 'admin' && new Date(a.valide_jusqu) > new Date(); });
-        if (window.GENESOLIA_GRATUIT) { tout = true; pass = true; }   /* tout est gratuit : toute personne connectée a accès à tout */
         return { uid: uid, email: x.user && x.user.email, produits: produits, tout: tout, pass: pass, admin: admin };
       });
     });
@@ -1555,9 +1554,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     });
   }
   /* Membre du Cercle (abonnement, essai en cours ou accès offert) */
-  function membre() { return chargerAcces().then(function (a) { return !!(a && a.tout); }, function () { return false; }); }
+  function membre() { return chargerAcces().then(function (a) { return !!(a && (a.tout || window.GENESOLIA_GRATUIT)); }, function () { return false; }); }
   /* le Pass (ou Le Cercle, qui le contient) : l'appli « Ma spirale », Mon mois, l'agenda */
-  function pass() { return chargerAcces().then(function (a) { return !!(a && (a.tout || a.pass)); }, function () { return false; }); }
+  function pass() { return chargerAcces().then(function (a) { return !!(a && (a.tout || a.pass || window.GENESOLIA_GRATUIT)); }, function () { return false; }); }
   /* Ma spirale (pass.html) : seulement avec le Pass. Le Cercle est une autre offre et ne l'inclut pas (décision du 25 octobre 2026). La propriétaire (admin) y a accès pour relire. */
   function spirale() { return chargerAcces().then(function (a) { return !!(a && (a.pass || a.admin || window.GENESOLIA_GRATUIT)); }, function () { return false; }); }
   /* Le suivi par étapes (cycle 2) : le parcours suit le mois d'abonnement, pas le mois du calendrier.
@@ -1637,7 +1636,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   /* Boutons de paiement [data-payer="clé"] : lien Stripe de GENESOLIA_STRIPE, avec l'id du compte (client_reference_id) pour que
      la fonction Supabase « stripe-webhook » ouvre le bon accès. Sans compte : création du compte d'abord. Lien vide : « Bientôt disponible ». */
   function payer(cle, el) {
-    if (window.GENESOLIA_GRATUIT) { var dest = /^pass/.test(cle) ? 'pass.html' : 'cercle.html'; location.href = aUnCompte() ? dest : 'login.html?inscription=1&retour=' + dest; return; }   /* tout est gratuit : plus de paiement, on ouvre ou on crée le compte */
+    if (window.GENESOLIA_GRATUIT && /^(cercle|pass|carnet|numerologie|astral|arbreDeVie|mayaDuo|saisons)/.test(cle)) { var dest = /^pass/.test(cle) ? 'pass.html' : 'cercle.html'; location.href = aUnCompte() ? dest : 'login.html?inscription=1&retour=' + dest; return; }   /* tout est gratuit : plus de paiement, on ouvre ou on crée le compte */
     if (!(window.GENESOLIA_STRIPE || {})[cle]) {
       var txt = (el && el.getAttribute('data-bientot-texte')) || 'Bientôt disponible.';
       var zoneMsg = el && el.closest('div,section,form') && el.closest('div,section,form').querySelector('[data-bientot-msg]');
