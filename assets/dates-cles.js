@@ -190,7 +190,7 @@
           (/iPhone|iPad/.test(navigator.userAgent) ? '<p style="font-size:.85rem">Sur iPhone : touche la flèche de téléchargement en haut de Safari, ouvre le fichier, puis «&nbsp;Ajouter tout&nbsp;» dans Calendrier.</p>' : '') +
           '<button class="btn btn-plein" type="button" data-dk-re>Télécharger à nouveau</button></div>' + liste(r) +
           (r.asc ? '' : '<p class="dk-sous" style="font-size:.9rem">Avec ton heure et ta ville de naissance, tu aurais aussi les dates liées à ta Lune, ton ascendant et ta vocation.</p>') +
-          '<div class="dk-ok"><p>Pour vivre ces périodes pas à pas, Le Cercle t’accompagne toute l’année.</p><a class="btn btn-trait" href="abonnement.html">Découvrir Le Cercle, 1<sup>er</sup> mois offert</a><button type="button" class="btn btn-trait dk-fin appli-fermer-bas">Fermer</button></div>';
+          '<div class="dk-ok"><p>Pour vivre ces périodes pas à pas, Le Cercle t’accompagne toute l’année.</p><a class="btn btn-trait" href="abonnement.html">Découvrir Le Cercle, gratuit</a><button type="button" class="btn btn-trait dk-fin appli-fermer-bas">Fermer</button></div>';
         f.querySelector('[data-dk-re]').addEventListener('click', function () { telecharger(r); });
       }).catch(function () { bt.disabled = false; bt.textContent = 'Recevoir mes dates clés'; err.textContent = 'Le calcul n’a pas fonctionné. Réessaie dans un instant.'; });
     });

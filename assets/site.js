@@ -295,6 +295,11 @@ window.GENESOLIA_STRIPE = {
    payant: true   : une personne connectée qui n'a pas acheté voit « Débloquer pour … ».
    Les membres du Cercle (et les accès « offert ») ont tout, sans payer en plus.
    Le lien de paiement de chaque produit se colle plus haut, dans GENESOLIA_STRIPE (même nom). */
+/* ===== TOUT EST GRATUIT (décision du 29/12/2026) =====
+   true : Le Cercle, Ma spirale, les livrets et les analyses sont ouverts à toute personne connectée, sans paiement.
+   Pour revenir en arrière : mettre false (les offres et les liens Stripe plus haut n'ont pas été supprimés). */
+window.GENESOLIA_GRATUIT = true;
+
 window.GENESOLIA_PRODUITS = {
   numerologie:   { payant: false, prix: '12 €', nom: 'ton livret de numérologie', inclus: ['30 pages sur tes nombres', 'Ton chemin de vie, tes cycles et tes défis', 'À garder, imprimer ou offrir'] },
   astral:        { payant: false, prix: '12 €', nom: 'ton livret du thème astral', inclus: ['10 pages sur ton ciel de naissance', 'Soleil, Lune, ascendant et planètes', 'À garder ou imprimer'] },
@@ -318,7 +323,7 @@ window.GENESOLIA_ESSAI = { actif: false, jours: 30, depuis: '2026-11-01' };
    Fichier pour l'imprimeur (normes Gelato) : PDF avec 4 mm de fond perdu (mm = taille du PDF), largeur en pixels :
    A4 en 300 dpi, A3 en 250 dpi (au-delà, les iPhone ne savent pas fabriquer l'image). */
 window.GENESOLIA_IMPRESSION = {
-  actif: true,
+  actif: false,   /* boutique cachée (29/12/2026) */
   ouverture: '2026-11-01',   /* avant cette date : « Bientôt disponible », sans commande (test possible avec ?test-impression dans l'adresse) */
   livraison: 'Livré en 3 à 7 jours ouvrés, livraison comprise, en France métropolitaine',
   formats: [
@@ -370,8 +375,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     ['theme-numerologique.html', 'Tes numéros'],
     ['theme-astral.html', 'Tes astres'],
     ['offert.html', 'Tes cadeaux'],
-    ['abonnements.html', 'Abonnement'],   /* une page : Ma spirale, Le Cercle, Espace pro (un sous-menu reste possible : ['', 'Nom', [[page, nom], …]]) */
-    ['boutique.html', 'Boutique']
+    ['abonnements.html', 'Programmes'],   /* une page : Ma spirale, Le Cercle, Espace pro (un sous-menu reste possible : ['', 'Nom', [[page, nom], …]]) */
+    ['livres.html', 'Les livres']   /* la boutique est cachée (29/12/2026) : seuls les 2 livres Amazon restent */
   ];
   var ESPACE = ['login.html', 'Mon espace'];   /* tout au bout, d'une couleur à part */
   var BOUTON = ['abonnement.html', 'Le Cercle'];
@@ -633,7 +638,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           '<li><a href="mon-mois.html">Mes carnets précédents</a></li>' +
           '<li><a href="blog.html">Blog</a></li>' +
           '<li><a href="pourquoi-genesolia.html">Pourquoi Genesolia</a></li>' +
-          '<li><a href="abonnements.html">Tarifs</a></li>' +
           '<li><a href="mentions-legales.html">Mentions légales</a></li>' + '<li><a href="cgv.html">Conditions de vente</a></li>' +
           '<li><a href="confidentialite.html">Confidentialité</a></li>' +
           '<li><a href="#" data-cookies>Gérer mes cookies</a></li>' +
@@ -656,7 +660,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
             '<a class="pied-nom" href="/">Genesolia</a>' +
             '<p class="pied-phrase">Prends ta place, honore-la, sans t’épuiser à répéter tes difficultés.</p>' +
             '<p class="pied-court">Des outils pour comprendre ce qui se répète dans ta vie, à partir de ton histoire familiale, et t’en libérer à ton rythme.</p>' +
-            '<div class="pied-actions"><a class="btn pied-btn" href="offert.html">Tes cadeaux gratuits</a><a class="btn pied-btn2" href="abonnements.html">Les abonnements</a>' +
+            '<div class="pied-actions"><a class="btn pied-btn" href="offert.html">Tes cadeaux gratuits</a><a class="btn pied-btn2" href="abonnements.html">Nos programmes, gratuits</a>' +
             '<a class="pied-appli-l" href="#" data-installer-bandeau>Installer l’appli sur mon téléphone</a></div>' +
           '</div>' +
         '</div>' +
@@ -686,9 +690,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
             '<li><a href="abonnement.html">Le Cercle</a></li>' +
             '<li><a href="espace-praticien.html">Espace pro</a></li>' +
             '<li><a href="annuaire.html">Trouver un·e praticien·ne</a></li>' +
-            '<li><a href="boutique.html">Boutique</a></li>' +
             '<li><a href="livres.html">Les livres</a></li>' +
-            '<li><a href="abonnements.html">Tarifs</a></li></ul></div>' +
+            '<li><a href="abonnements.html">Nos programmes</a></li></ul></div>' +
           '<div><h4>Genesolia</h4><ul>' +
             '<li><a href="login.html">Mon espace</a></li>' +
             '<li><a href="mailto:contact@genesolia.fr">Nous écrire</a></li>' +
@@ -790,7 +793,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     z.className = 'capture-article';
     z.setAttribute('aria-label', 'Carnet gratuit');
     z.style.cssText = 'margin:2rem 0;padding:1.5rem;border-radius:var(--rayon);background:linear-gradient(135deg,#FFF6EC,#FCEFF3);border:1px solid var(--champagne-clair)';
-    var offres = '<p style="margin:1rem 0 0;font-size:.95rem">Pour aller plus loin : <a href="formation.html">la formation « Sors de la boucle »</a> (module 1 offert) · <a href="essai.html">Le Cercle, 1er mois offert</a></p>';
+    var offres = '<p style="margin:1rem 0 0;font-size:.95rem">Pour aller plus loin : <a href="formation.html">la formation « Sors de la boucle »</a> (module 1 offert) · <a href="essai.html">Le Cercle, gratuit</a></p>';
     if (deja) { z.innerHTML = '<h2 style="margin:0 0 .4rem">Aller plus loin</h2>' + offres; voisins.parentNode.insertBefore(z, voisins.nextSibling); return; }
     z.innerHTML = '<h2 style="margin:0 0 .4rem">Reçois le carnet des deux cycles, gratuit</h2>' +
       '<p style="margin:0 0 1rem;color:var(--prune-doux)">Un PDF pour repérer ce qui se répète dans ta famille et mettre des mots dessus, à ton rythme.</p>' +
@@ -832,7 +835,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         '<p class="ef-sur">Offert · 15 minutes</p>' +
         '<h2>Ton point de départ</h2>' +
         '<p>Ta roue de la vie, ton mode survie (quand tu es toujours en alerte), tes blessures du cœur et tes cibles : en quinze minutes, tu vois d’où tu pars et ce qui se rejoue pour toi. Tu découvres aussi si Le Cercle est fait pour toi.</p>' +
-        '<ul class="ef-liste"><li>Interactif, sur ton téléphone ou ton ordinateur</li><li>Tes résultats gardés dans ton espace</li><li>Repris tels quels si tu ouvres ton mois offert du Cercle : rien à refaire</li></ul>' +
+        '<ul class="ef-liste"><li>Interactif, sur ton téléphone ou ton ordinateur</li><li>Tes résultats gardés dans ton espace</li><li>Repris tels quels si tu ouvres ton Cercle : rien à refaire</li></ul>' +
         '<p class="cadeau-ligne"><a class="btn btn-plein" href="point-de-depart.html">Faire mon point de départ</a></p>' +
       '</div>';
     var form = el.querySelector('form');
@@ -880,7 +883,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var bandeau = document.createElement('div');
     bandeau.className = 'annonce annonce-cercle';
     bandeau.innerHTML =
-      '<a href="abonnement.html"><img class="annonce-livret" src="/assets/cercle/couv-renaissance-petite.webp" width="62" height="88" alt=""><span class="annonce-texte"><span class="annonce-pastille">Le Cercle</span> Et si ce qui se répète dans ta vie s’arrêtait enfin ? <u>Ton 1<sup>er</sup> mois est offert, sans </u><span style="white-space:nowrap"><u>carte</u><svg class="annonce-chevron" viewBox="0 0 10 16" width="8" height="12" aria-hidden="true" style="display:inline-block;margin-left:.4em;vertical-align:-1px"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>' +
+      '<a href="abonnement.html"><img class="annonce-livret" src="/assets/cercle/couv-renaissance-petite.webp" width="62" height="88" alt=""><span class="annonce-texte"><span class="annonce-pastille">Le Cercle</span> Et si ce qui se répète dans ta vie s’arrêtait enfin ? <u>C’est gratuit, sans </u><span style="white-space:nowrap"><u>carte</u><svg class="annonce-chevron" viewBox="0 0 10 16" width="8" height="12" aria-hidden="true" style="display:inline-block;margin-left:.4em;vertical-align:-1px"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>' +
       '<button type="button" aria-label="Fermer l\'annonce">×</button>';
     bandeau.querySelector('button').addEventListener('click', function () {
       bandeau.remove();
@@ -896,8 +899,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     setTimeout(function () {
       var A = window.GenesoliaAcces, C = window.GenesoliaCompte, connectee = !!(C && C.actif && C.actif());
       if (!connectee) return;
-      if (new Date() < NOEL_FIN && page !== 'boutique.html') { bandeauNoel(); return; }
-      if (new Date() < NOEL_FIN) { bandeau.remove(); return; }   /* déjà sur la page des idées de Noël */
+      /* bandeau de Noël (boutique) retiré : la boutique est cachée depuis le 29/12/2026 */
       if (A && A.membre) A.membre().then(function (m) { if (m) bandeau.remove(); });
     }, 0);
   }
@@ -912,7 +914,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         '<p>« Sors de la boucle » : 8 modules en podcast, un cahier d\'exercices et un geste concret par module pour arrêter la boucle dès le premier jour. À ton rythme, sur ton téléphone ou ton ordinateur.</p>' +
         '<ul class="ef-avantages">' +
           '<li><b>Le module 1 offert</b>, envoyé par e-mail tout de suite</li>' +
-          '<li><b>La formation complète</b>, incluse dans Le Cercle : ton premier mois est offert, sans carte</li>' +
+          '<li><b>La formation complète</b>, incluse dans Le Cercle : gratuit, sans carte</li>' +
           '<li><b>À ton rythme</b>, sur ton téléphone ou ton ordinateur</li>' +
         '</ul>' +
         '<a class="btn btn-plein" href="' + FORMATION.page + '">Découvrir la formation</a>' +
@@ -936,7 +938,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           '<li><b>Le podcast du module</b><span>pour comprendre ta boucle</span></li>' +
           '<li><b>Le cahier d\'exercices</b><span>et ton carnet de 7 jours</span></li>' +
         '</ol>' +
-        '<p class="discret">Envie de toute la formation tout de suite ? Elle est incluse dans <a href="abonnement.html">Le Cercle</a>, avec ton premier mois offert, sans carte. Pense à vérifier tes courriers indésirables et à ajouter notre adresse à tes contacts.</p></div>';
+        '<p class="discret">Envie de toute la formation tout de suite ? Elle est incluse dans <a href="abonnement.html">Le Cercle</a>, gratuite, sans carte. Pense à vérifier tes courriers indésirables et à ajouter notre adresse à tes contacts.</p></div>';
     }
     el.className = 'liste-formation';
     if (deja) { el.innerHTML = bravo(''); return; }
@@ -1076,7 +1078,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     f.innerHTML = '<form class="appli-carte offert-carte" novalidate>' + (o.fermable === false ? '' : '<button type="button" class="appli-fermer" aria-label="Fermer">×</button>') +
       '<img class="offert-couv" src="' + O.image + '" alt="" width="62" height="88"><p class="offert-sur">' + O.sur + '</p><h2>' + O.titre + '</h2>' +
       '<ul class="compte-liste">' + O.liste.map(function (t) { return '<li>' + escO(t) + '</li>'; }).join('') + '</ul>' +
-      '<p class="offert-cercle"><b>En plus : ton accès gratuit au Cercle pendant 1 mois</b>, sans carte. Ton parcours guidé (Renaissance et Libération), tes séances audio, la formation « Sors de la boucle » et ton appli.</p>' +
+      '<p class="offert-cercle"><b>En plus : ton accès gratuit au Cercle</b>, sans carte. Ton parcours guidé (Renaissance et Libération), tes séances audio, la formation « Sors de la boucle » et ton appli.</p>' +
       '<label class="offert-champ">Prénom<input name="prenom" autocomplete="given-name"></label>' +
       '<label class="offert-champ">E-mail<input name="email" type="email" autocomplete="email" required></label>' +
       '<label class="offert-accord"><input type="checkbox" name="accord" required><span>J’accepte de recevoir mon offert et les nouvelles de Genesolia par e-mail. Je peux me désinscrire à tout moment. <a href="confidentialite.html" target="_blank">Mes données</a></span></label>' +
@@ -1512,6 +1514,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         var tout = (r[1] || []).some(function (a) { return (a.offre === 'abonnement' || a.offre === 'offert' || a.offre === 'cercle' || a.offre === 'admin') && new Date(a.valide_jusqu) > new Date(); });   /* 'admin' : la propriétaire (relecture), membre comme 'offert' */
         var pass = (r[1] || []).some(function (a) { return a.offre === 'pass' && new Date(a.valide_jusqu) > new Date(); });   /* le Pass : livrets et analyses, sans le parcours du Cercle */
         var admin = (r[1] || []).some(function (a) { return a.offre === 'admin' && new Date(a.valide_jusqu) > new Date(); });
+        if (window.GENESOLIA_GRATUIT) { tout = true; pass = true; }   /* tout est gratuit : toute personne connectée a accès à tout */
         return { uid: uid, email: x.user && x.user.email, produits: produits, tout: tout, pass: pass, admin: admin };
       });
     });
@@ -1556,7 +1559,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   /* le Pass (ou Le Cercle, qui le contient) : l'appli « Ma spirale », Mon mois, l'agenda */
   function pass() { return chargerAcces().then(function (a) { return !!(a && (a.tout || a.pass)); }, function () { return false; }); }
   /* Ma spirale (pass.html) : seulement avec le Pass. Le Cercle est une autre offre et ne l'inclut pas (décision du 25 octobre 2026). La propriétaire (admin) y a accès pour relire. */
-  function spirale() { return chargerAcces().then(function (a) { return !!(a && (a.pass || a.admin)); }, function () { return false; }); }
+  function spirale() { return chargerAcces().then(function (a) { return !!(a && (a.pass || a.admin || window.GENESOLIA_GRATUIT)); }, function () { return false; }); }
   /* Le suivi par étapes (cycle 2) : le parcours suit le mois d'abonnement, pas le mois du calendrier.
      Mois d'abonnement compté depuis acces_premium.cree_le, mois 1 le premier mois (même calcul que v_mois dans
      outils-internes/supabase-seances.sql et que moisDepuis() dans mes-seances.js). Étape en cours = min(mois, 12).
@@ -1634,6 +1637,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   /* Boutons de paiement [data-payer="clé"] : lien Stripe de GENESOLIA_STRIPE, avec l'id du compte (client_reference_id) pour que
      la fonction Supabase « stripe-webhook » ouvre le bon accès. Sans compte : création du compte d'abord. Lien vide : « Bientôt disponible ». */
   function payer(cle, el) {
+    if (window.GENESOLIA_GRATUIT) { var dest = /^pass/.test(cle) ? 'pass.html' : 'cercle.html'; location.href = aUnCompte() ? dest : 'login.html?inscription=1&retour=' + dest; return; }   /* tout est gratuit : plus de paiement, on ouvre ou on crée le compte */
     if (!(window.GENESOLIA_STRIPE || {})[cle]) {
       var txt = (el && el.getAttribute('data-bientot-texte')) || 'Bientôt disponible.';
       var zoneMsg = el && el.closest('div,section,form') && el.closest('div,section,form').querySelector('[data-bientot-msg]');
@@ -1894,7 +1898,7 @@ window.GenesoliaLigneAcces = function (lignes) {
     'mon-carnet.html', 'mon-suivi.html', 'mon-suivi-mois.html', 'mon-module.html', 'mon-mois.html', 'mon-guide.html', 'mes-seances.html', 'point-de-depart.html',
     'autel-de-saison.html', 'mode-emploi-suivi.html', 'arbre-de-vie-affiche.html', 'question-du-mois.html',
     'cgv.html', 'mentions-legales.html', 'confidentialite.html', 'conditions-utilisation.html',
-    'livres.html', 'racines.html', 'enquete-de-ma-lignee.html', 'boutique.html', 'pass.html'];
+    'livres.html', 'racines.html', 'enquete-de-ma-lignee.html', 'pass.html'];
   if (SANS.indexOf(page) >= 0) return;
   var THEMES = {
     'memoire-transgenerationnelle.html': 'la mémoire transgénérationnelle', 'syndrome-anniversaire.html': 'le syndrome d’anniversaire',
@@ -1925,7 +1929,7 @@ window.GenesoliaLigneAcces = function (lignes) {
   function deux(sur, titre, texte) {
     return '<div class="livre-encart le-deux"><div class="le-couv">' + img(L.enquete, 'Le livre L’enquête de ma lignée') + img(L.racines, 'Le livre Racines') + '</div>' +
       '<div><p class="le-sur">' + sur + '</p><h2>' + titre + '</h2><p>' + texte + '</p>' +
-      '<div class="le-bt"><a class="btn btn-plein" href="livres.html">Découvrir les livres</a><a class="btn btn-trait" href="' + L.enquete.extrait + '" data-compte="l’extrait de L’enquête de ma lignée" download>Lire les premières pages offertes</a><a class="btn btn-trait" href="boutique.html">Idées à offrir</a></div></div></div>';
+      '<div class="le-bt"><a class="btn btn-plein" href="livres.html">Découvrir les livres</a><a class="btn btn-trait" href="' + L.enquete.extrait + '" data-compte="l’extrait de L’enquête de ma lignée" download>Lire les premières pages offertes</a><a class="btn btn-trait" href="livres.html">Les deux livres</a></div></div></div>';
   }
   var html;
   if (page in THEMES) {

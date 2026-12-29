@@ -351,7 +351,7 @@
       var premiere = 0; sem.forEach(function (x) { if (!premiere && semaineOuverte(x[0]) && !x[2]) premiere = x[0]; });
       h += sem.map(function (x) {
         var ouv = semaineOuverte(x[0]);
-        if (x[0] > 1 && !(SUIVI.libre || SUIVI.membre)) return '<details class="s-semaine ferme" data-sem="' + x[0] + '"><summary><b>Semaine ' + x[0] + ' · ' + x[1] + '</b><span>Avec Le Cercle</span></summary><div class="s-corps"><p>La suite de ton suivi fait partie du Cercle : chaque semaine un exercice pour te libérer de ce qui se rejoue, ton journal et tes bilans, en plus de ton carnet du mois.</p><p><a class="btn btn-plein" href="abonnement.html">Découvrir Le Cercle, 1 mois offert</a></p></div></details>';
+        if (x[0] > 1 && !(SUIVI.libre || SUIVI.membre)) return '<details class="s-semaine ferme" data-sem="' + x[0] + '"><summary><b>Semaine ' + x[0] + ' · ' + x[1] + '</b><span>Avec Le Cercle</span></summary><div class="s-corps"><p>La suite de ton suivi fait partie du Cercle : chaque semaine un exercice pour te libérer de ce qui se rejoue, ton journal et tes bilans, en plus de ton carnet du mois.</p><p><a class="btn btn-plein" href="abonnement.html">Découvrir Le Cercle, gratuit</a></p></div></details>';
         return '<details class="s-semaine' + (ouv ? '' : ' ferme') + '" data-sem="' + x[0] + '"' + (ouv && x[0] === premiere ? ' open' : '') + '>' + enTete(x[0], x[1], x[2]) + (ouv ? x[3]() : '<div class="s-corps"><p class="note">Cette semaine s\'ouvrira le ' + dateFr(ouvertureSemaine(x[0])) + '.</p></div>') + '</details>';
       }).join('');
       h += '<div class="s-bloc s-lien-carnet"><p class="s-etiq">Avec ton carnet « J\'avance »</p><p>Ton suivi t\'aide à te libérer de ce qui se rejoue. Ton carnet du mois t\'aide à construire ce que tu veux : ta roue de la vie, ton objectif, tes petits pas. Les deux avancent ensemble.</p><p><a class="btn btn-trait" href="mon-carnet.html">Ouvrir mon carnet du mois</a></p></div>';
@@ -361,7 +361,7 @@
 
     /* ───── Affichage et interactions ───── */
     /* ───── L'offre du Cercle : le suivi en fait partie. Qui n'est pas membre voit d'abord ce qu'elle propose ─────
-       (1 mois offert pour tester, puis un abonnement mensuel). L'aperçu de la semaine 1 reste ouvert juste en dessous. */
+       (gratuit). L'aperçu de la semaine 1 reste ouvert juste en dessous. */
     var apercuOuvert = false;
     var ICO = {
       suivi: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a4 4 0 1 0-8 0a7 7 0 1 0 14 0"/>',
@@ -373,10 +373,10 @@
     };
     function ico(k) { return '<span class="o-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg></span>'; }
     function blocPrix() {
-      return '<div class="o-prix"><p class="s-etiq">Le Cercle · 1 mois offert pour tester</p><p class="o-gros">Ton premier mois est offert</p>' +
+      return '<div class="o-prix"><p class="s-etiq">Le Cercle · gratuit</p><p class="o-gros">Le Cercle est gratuit</p>' +
         '<p>Tu as accès à tout, tout de suite. Si ça ne te convient pas, tu arrêtes avant la fin du mois et tu ne paies rien.</p>' +
-        '<p class="o-apres">Ensuite : <b>24,90 € par mois, sans engagement</b>, ou <b>199 €</b> l’année en une fois (offre de lancement, au lieu de 249 €).</p>' +
-        '<div class="o-boutons"><a class="btn btn-plein" href="essai.html">Commencer mon mois offert</a><a class="btn btn-trait" href="abonnement.html">Tout savoir sur Le Cercle</a></div></div>';
+        '<p class="o-apres">Aucune carte demandée, sans engagement.</p>' +
+        '<div class="o-boutons"><a class="btn btn-plein" href="essai.html">Commencer gratuitement</a><a class="btn btn-trait" href="abonnement.html">Tout savoir sur Le Cercle</a></div></div>';
     }
     function offre() {
       return blocPrix() +
@@ -390,9 +390,9 @@
         '<h2 class="o-titre">Ton suivi, semaine après semaine</h2><div class="o-semaines">' +
         '<div>Semaine 1<b>Voir</b></div><div>Semaine 2<b>La source</b></div><div>Semaine 3<b>Libérer</b></div><div>Semaine 4<b>Remplacer</b></div></div>' +
         '<h2 class="o-titre">Comment ça se passe</h2><ol class="o-etapes">' +
-        '<li><b>Tu ouvres ton mois offert</b> en deux minutes : ton compte, puis un clic. Aucune carte demandée.</li>' +
+        '<li><b>Tu ouvres ton Cercle</b> en deux minutes : ton compte, puis un clic. Aucune carte demandée.</li>' +
         '<li><b>Chaque semaine, un pas</b> : un exercice d’une quinzaine de minutes, à ton rythme, sur ton téléphone ou à imprimer.</li>' +
-        '<li><b>À la fin du mois, tu choisis</b> : avant la fin de ton mois offert, on t’écrit pour te proposer de continuer. Sans réponse de ta part, rien ne se passe.</li></ol>' +
+        '</ol>' +
         '<p class="o-confiance">Tout ce que tu écris est chiffré dans ton espace, et l’équipe Genesolia ne le lit jamais.</p>' +
         '<div style="margin-top:1.4rem">' + blocPrix() + '</div>' +
         '<p class="o-apercu"><button type="button" class="btn btn-trait" id="s-voir-apercu">Voir un aperçu de la semaine 1</button></p>';
@@ -408,7 +408,7 @@
       if (t) {
         t.querySelector('.s-sur').textContent = 'Le Cercle · ton suivi';
         t.querySelector('h1').textContent = 'Ton suivi fait partie du Cercle';
-        t.querySelector('.intro').textContent = 'Quatre semaines pour voir ta boucle, remonter à sa source, la libérer et la remplacer par un geste nouveau. Tu le testes un mois gratuitement, puis c’est un abonnement mensuel, sans engagement.';
+        t.querySelector('.intro').textContent = 'Quatre semaines pour voir ta boucle, remonter à sa source, la libérer et la remplacer par un geste nouveau. Tout est gratuit, sans engagement.';
       }
       document.getElementById('s-voir-apercu').addEventListener('click', function () {
         apercuOuvert = true; zone.hidden = false;
@@ -421,7 +421,7 @@
       if (!D.bilan) { formBilan(); return; }
       var h = carteDepart();
       if (!utilisateur) {
-        h += '<div class="s-bloc doux" style="text-align:center"><p class="s-etiq">Ta semaine 1 est offerte</p><h2>Commence ton mois 1 : voir ta boucle</h2><p>Crée ton espace gratuit pour garder ton bilan et faire ta première semaine. Tes exercices et ton journal sont enregistrés chiffrés dans ton espace, et Genesolia ne les lit jamais.</p><a class="btn btn-plein" href="login.html?inscription&amp;retour=mon-suivi.html">Créer mon espace gratuit</a><p class="note" style="margin-top:.6rem">Après ton essai : 24,90 € par mois, sans engagement. Tu arrêtes en 1 clic.</p><p class="note" style="margin-top:.8rem"><a href="#" id="s-refaire">Refaire mon bilan</a></p></div>';
+        h += '<div class="s-bloc doux" style="text-align:center"><p class="s-etiq">Ta semaine 1 est offerte</p><h2>Commence ton mois 1 : voir ta boucle</h2><p>Crée ton espace gratuit pour garder ton bilan et faire ta première semaine. Tes exercices et ton journal sont enregistrés chiffrés dans ton espace, et Genesolia ne les lit jamais.</p><a class="btn btn-plein" href="login.html?inscription&amp;retour=mon-suivi.html">Créer mon espace gratuit</a><p class="note" style="margin-top:.6rem">Aucune carte demandée, sans engagement.</p><p class="note" style="margin-top:.8rem"><a href="#" id="s-refaire">Refaire mon bilan</a></p></div>';
         corps.innerHTML = h;
       } else {
         corps.innerHTML = h + saison() + livreDuMois();

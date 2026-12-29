@@ -470,7 +470,7 @@
       function ligne(href, titre, texte, dl) { return '<a href="' + href + '"' + (dl ? ' download' : '') + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '><div><b>' + titre + '</b>' + (texte ? '<span>' + texte + '</span>' : '') + '</div></a>'; }
       var h = '<h1 class="ce-h1">' + (E.prenom ? esc(E.prenom) : 'Ton espace') + '</h1><p class="ce-sous">' + (u && u.email ? esc(u.email) : 'Ton espace du Cercle') + '</p>';
       /* son abonnement : où elle en est (mois offert, étape), sans renvoyer vers la page de vente */
-      h += '<p class="ce-titre-liste">Mon abonnement</p><div class="ce-carte" data-abo><p>Le Cercle' + (E.etape && E.etape.enCours ? ' · étape ' + E.etape.enCours + ' sur 12' : '') + '</p></div>';
+      h += '<p class="ce-titre-liste">Mon Cercle</p><div class="ce-carte" data-abo><p>Le Cercle' + (E.etape && E.etape.enCours ? ' · étape ' + E.etape.enCours + ' sur 12' : '') + '</p></div>';
       var ARCH = '<p class="ce-sous-t">À imprimer</p><div class="ce-liste ce-liste-in">' +
         (S && S.pdf ? ligne(esc(S.pdf), 'Le suivi du mois en PDF', 'À imprimer et remplir à la main', true) : '') +
         (C && C.pdf ? ligne(esc(C.pdf), 'Le carnet du mois en PDF', 'À imprimer et remplir à la main', true) : '') +
@@ -499,7 +499,8 @@
       var bd = vue.querySelector('[data-deconnexion]');
       if (bd) bd.addEventListener('click', function () { bd.disabled = true; (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { location.href = 'login.html'; }, function () { location.href = 'login.html'; }); });
       var za = vue.querySelector('[data-abo]');
-      if (za && sb) sb.from('acces_premium').select('offre, valide_jusqu, note').then(function (q) {
+      if (za && window.GENESOLIA_GRATUIT) za.innerHTML = '<p><b>Le Cercle · gratuit</b>' + (E.etape && E.etape.enCours ? ' · étape ' + E.etape.enCours + ' sur 12' : '') + '</p><p>Aucun paiement, aucune carte. Ton accès reste ouvert.</p>';
+      else if (za && sb) sb.from('acces_premium').select('offre, valide_jusqu, note').then(function (q) {
         var a = window.GenesoliaLigneAcces(q && q.data); if (!a || !a.valide_jusqu) return;
         var fin = new Date(a.valide_jusqu).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
         var essai = /essai/i.test(a.note || '');
@@ -575,9 +576,9 @@
     function vuePorte() {
       var C = E.C, u = E.user;
       afficher('<section class="ce-carte ce-porte"><img src="assets/icones/cercle-192.png" alt="" width="84" height="84"><h1 class="ce-h1">' + (u ? 'Ton Cercle t’attend' : 'Le Cercle, ton espace membre') + '</h1>' +
-        '<p>' + (u ? 'Cette appli est réservée aux membres du Cercle. Ton premier mois est offert, sans carte.' : 'Connecte-toi pour ouvrir ton Cercle.') + '</p>' +
+        '<p>' + (u ? 'Cette appli est réservée aux membres du Cercle. Le Cercle est gratuit, sans carte.' : 'Connecte-toi pour ouvrir ton Cercle.') + '</p>' +
         '<ul><li>Ton parcours guidé, Renaissance et Libération, avec une nouvelle étape chaque mois</li><li>Tes séances audio et la formation « Sors de la boucle »</li><li>Ton mois personnel : tes nombres, ton ciel, ton signe maya</li><li>Ton point du jour et ta météo intérieure, mois après mois</li></ul>' +
-        '<div class="ce-actions">' + (u ? '<a class="ce-bt" href="essai.html">Ouvrir mon mois offert</a>' : '<a class="ce-bt" href="login.html?retour=cercle.html">Me connecter</a><a class="ce-bt clair" href="essai.html">Mon mois offert</a>') + '</div>' +
+        '<div class="ce-actions">' + (u ? '<a class="ce-bt" href="essai.html">Ouvrir mon Cercle</a>' : '<a class="ce-bt" href="login.html?retour=cercle.html">Me connecter</a><a class="ce-bt clair" href="essai.html">Commencer gratuitement</a>') + '</div>' +
         (C ? '<p class="ce-discret" style="margin-top:1rem">Le carnet ' + esc(de(String(C.nomMois).split(' ')[0])) + ' est offert : <a href="mon-carnet.html?mois=' + esc(C.mois) + '">l’ouvrir</a>.</p>' : '') + '</section>');
     }
 
