@@ -1667,6 +1667,8 @@ window.GenesoliaLigneAcces = function (lignes) {
   /* Membres du Cercle : plus d'encart « carnet offert » ni de petit carré ; à la place, le lien vers leurs deux livres du mois */
   /* Membre qui arrive sur la page de vente (lien « Le Cercle » resté de sa visite avant connexion) : direct dans son espace. ?voir=1 pour relire la page. */
   if (page === 'abonnement.html' && aUnCompte() && !/[?&]voir=1\b/.test(location.search)) membre().then(function (m) { if (m) location.replace('cercle.html'); });
+  /* Cadeau 2027 : les espaces du Cercle demandent un compte (gratuit). Pas dans la démo en cadre ni avec ?exemple. */
+  if (window.GENESOLIA_GRATUIT && /^(mon-mois|mon-suivi|mon-carnet)\.html$/.test(page) && window.top === window && !/[?&]exemple/.test(location.search) && !aUnCompte()) location.replace('login.html?inscription=1&retour=' + page);
   /* Lien « Le Cercle » du menu cliqué après une connexion faite sur la même page : on vérifie au clic */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href="abonnement.html"]');
