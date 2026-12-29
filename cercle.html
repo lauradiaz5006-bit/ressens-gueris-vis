@@ -577,7 +577,7 @@
       var C = E.C, u = E.user;
       afficher('<section class="ce-carte ce-porte"><img src="assets/icones/cercle-192.png" alt="" width="84" height="84"><h1 class="ce-h1">' + (u ? 'Ton Cercle t’attend' : 'Le Cercle, ton espace membre') + '</h1>' +
         '<p>' + (u ? 'Cette appli est réservée aux membres du Cercle. Le Cercle est gratuit, sans carte.' : 'Connecte-toi pour ouvrir ton Cercle.') + '</p>' +
-        '<ul><li>Ton parcours guidé, Renaissance et Libération, avec une nouvelle étape chaque mois</li><li>Tes séances audio et la formation « Sors de la boucle »</li><li>Ton mois personnel : tes nombres, ton ciel, ton signe maya</li><li>Ton point du jour et ta météo intérieure, mois après mois</li></ul>' +
+        '<ul><li>Ton parcours guidé, Renaissance et Libération, avec une nouvelle étape chaque mois</li><li>Tes séances audio</li><li>Ton mois personnel : tes nombres, ton ciel, ton signe maya</li><li>Ton point du jour et ta météo intérieure, mois après mois</li></ul>' +
         '<div class="ce-actions">' + (u ? '<a class="ce-bt" href="essai.html">Ouvrir mon Cercle</a>' : '<a class="ce-bt" href="login.html?retour=cercle.html">Me connecter</a><a class="ce-bt clair" href="essai.html">Commencer gratuitement</a>') + '</div>' +
         (C ? '<p class="ce-discret" style="margin-top:1rem">Le carnet ' + esc(de(String(C.nomMois).split(' ')[0])) + ' est offert : <a href="mon-carnet.html?mois=' + esc(C.mois) + '">l’ouvrir</a>.</p>' : '') + '</section>');
     }
@@ -625,6 +625,7 @@
       E.S = S;
       if (!sb) return router();
       function inscrireFormation(s) {   /* inscription automatique à « Sors de la boucle » sur Systeme.io (fonction inscription-formation), une fois par compte */
+      return;   /* formation retirée du site (29/12/2026) */
         var k = 'genesolia-formation-inscrite-' + s.user.id;
         try { if (localStorage.getItem(k)) return; } catch (e) {}
         fetch('https://qsvzzkjtjsznfntahvvh.supabase.co/functions/v1/inscription-formation', { method: 'POST', keepalive: true, headers: { Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })

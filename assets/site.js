@@ -477,8 +477,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }, true);
   var ONGLETS = MODE === 'cercle' ? [
     /* L'appli Le Cercle : uniquement les livres du mois, la formation et les audios (l'accueil et « Moi » restent dans l'en-tête) */
-    ['mon-carnet.html', 'carnet', 'Renaissance'], ['mon-suivi-mois.html', 'suivi', 'Libération'], ['mon-module.html', 'module', 'Module'],
-    [ESPACE_FORMATION || 'formation.html', 'formation', 'Formation'], ['mes-seances.html', 'audio', 'Audio']
+    ['mon-carnet.html', 'carnet', 'Renaissance'], ['mon-suivi-mois.html', 'suivi', 'Libération'], ['mes-seances.html', 'audio', 'Audio']
   ] : [
     ['appli.html', 'maison', 'Accueil'], ['genosociogramme.html', 'arbre', 'Mon arbre'], ['offert.html', 'outils', 'Mes outils'],
     ['mon-suivi.html', 'suivi', 'Mon suivi'], ['login.html', 'moi', 'Mon espace']
@@ -765,7 +764,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   /* Encart cadeau ajouté tout seul en bas de chaque page qui n'en a pas déjà un */
   var piedPage = document.querySelector('[data-pied]');
   /* Dans les pages du Cercle (carnet, suivi, mois, guide, appli), l'encart du bas présente la formation à la place du carnet offert */
-  if (piedPage && !tunnel && PAGES_CERCLE.indexOf(page) >= 0 && page !== 'mon-module.html' && page !== 'point-de-depart.html' && page !== 'mon-carnet.html' && page !== 'mon-suivi-mois.html' && page !== 'mes-seances.html' && !document.querySelector('[data-cadeau]')) {
+  if (false && piedPage && !tunnel && PAGES_CERCLE.indexOf(page) >= 0 && page !== 'mon-module.html' && page !== 'point-de-depart.html' && page !== 'mon-carnet.html' && page !== 'mon-suivi-mois.html' && page !== 'mes-seances.html' && !document.querySelector('[data-cadeau]')) {
     var zoneForm = document.createElement('section');
     zoneForm.className = 'bloc cadeau-bas';
     zoneForm.innerHTML = '<div class="conteneur"><div class="cadeau encart-formation">' +
@@ -793,7 +792,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     z.className = 'capture-article';
     z.setAttribute('aria-label', 'Carnet gratuit');
     z.style.cssText = 'margin:2rem 0;padding:1.5rem;border-radius:var(--rayon);background:linear-gradient(135deg,#FFF6EC,#FCEFF3);border:1px solid var(--champagne-clair)';
-    var offres = '<p style="margin:1rem 0 0;font-size:.95rem">Pour aller plus loin : <a href="formation.html">la formation « Sors de la boucle »</a> (module 1 offert) · <a href="essai.html">Le Cercle, gratuit</a></p>';
+    var offres = '<p style="margin:1rem 0 0;font-size:.95rem">Pour aller plus loin : <a href="essai.html">Le Cercle, gratuit</a></p>';
     if (deja) { z.innerHTML = '<h2 style="margin:0 0 .4rem">Aller plus loin</h2>' + offres; voisins.parentNode.insertBefore(z, voisins.nextSibling); return; }
     z.innerHTML = '<h2 style="margin:0 0 .4rem">Reçois le carnet des deux cycles, gratuit</h2>' +
       '<p style="margin:0 0 1rem;color:var(--prune-doux)">Un PDF pour repérer ce qui se répète dans ta famille et mettre des mots dessus, à ton rythme.</p>' +
@@ -905,7 +904,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
 
   /* Encart à placer n'importe où : <div data-formation></div> */
-  document.querySelectorAll('[data-formation]').forEach(function (el) {
+  document.querySelectorAll('[data-formation-retire]').forEach(function (el) {
     el.className = 'encart-formation';
     el.innerHTML =
       '<div class="ef-texte">' +
@@ -1078,7 +1077,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     f.innerHTML = '<form class="appli-carte offert-carte" novalidate>' + (o.fermable === false ? '' : '<button type="button" class="appli-fermer" aria-label="Fermer">×</button>') +
       '<img class="offert-couv" src="' + O.image + '" alt="" width="62" height="88"><p class="offert-sur">' + O.sur + '</p><h2>' + O.titre + '</h2>' +
       '<ul class="compte-liste">' + O.liste.map(function (t) { return '<li>' + escO(t) + '</li>'; }).join('') + '</ul>' +
-      '<p class="offert-cercle"><b>En plus : ton accès gratuit au Cercle</b>, sans carte. Ton parcours guidé (Renaissance et Libération), tes séances audio, la formation « Sors de la boucle » et ton appli.</p>' +
+      '<p class="offert-cercle"><b>En plus : ton accès gratuit au Cercle</b>, sans carte. Ton parcours guidé (Renaissance et Libération), tes séances audio et ton appli.</p>' +
       '<label class="offert-champ">Prénom<input name="prenom" autocomplete="given-name"></label>' +
       '<label class="offert-champ">E-mail<input name="email" type="email" autocomplete="email" required></label>' +
       '<label class="offert-accord"><input type="checkbox" name="accord" required><span>J’accepte de recevoir mon offert et les nouvelles de Genesolia par e-mail. Je peux me désinscrire à tout moment. <a href="confidentialite.html" target="_blank">Mes données</a></span></label>' +
@@ -1667,6 +1666,8 @@ window.GenesoliaLigneAcces = function (lignes) {
   /* Membres du Cercle : plus d'encart « carnet offert » ni de petit carré ; à la place, le lien vers leurs deux livres du mois */
   /* Membre qui arrive sur la page de vente (lien « Le Cercle » resté de sa visite avant connexion) : direct dans son espace. ?voir=1 pour relire la page. */
   if (page === 'abonnement.html' && aUnCompte() && !/[?&]voir=1\b/.test(location.search)) membre().then(function (m) { if (m) location.replace('cercle.html'); });
+  /* Cadeau 2027 : les espaces du Cercle demandent un compte (gratuit). Pas dans la démo en cadre ni avec ?exemple. */
+  if (window.GENESOLIA_GRATUIT && /^(mon-mois|mon-suivi|mon-carnet)\.html$/.test(page) && window.top === window && !/[?&]exemple/.test(location.search) && !aUnCompte()) location.replace('login.html?inscription=1&retour=' + page);
   /* Lien « Le Cercle » du menu cliqué après une connexion faite sur la même page : on vérifie au clic */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href="abonnement.html"]');

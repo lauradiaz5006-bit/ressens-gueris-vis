@@ -78,11 +78,11 @@
   function pageFin() {
     return '<h2>Ta synthèse</h2><div data-synthese></div>' +
       '<div data-fin-membre><h3>Bienvenue dans le Cercle</h3>' + paras(T.fin) +
-      '<p class="pd-boutons"><a class="btn btn-plein" href="mon-carnet.html">Ouvrir mon carnet du mois</a><a class="btn btn-trait" href="mon-module.html?module=1">Ouvrir le module 1</a><a class="btn btn-trait" href="cercle.html">Aller à mon Cercle</a></p>' +
+      '<p class="pd-boutons"><a class="btn btn-plein" href="mon-carnet.html">Ouvrir mon carnet du mois</a><a class="btn btn-trait" href="cercle.html">Aller à mon Cercle</a></p>' +
       '<p class="pd-mention">Tu pourras refaire ce point de départ tous les trois mois, depuis ton Cercle, pour voir le chemin parcouru.</p></div>' +
       /* Pas encore membre : le point de départ est l'offert du site ; la suite naturelle, c'est le mois offert du Cercle */
       '<div data-fin-visiteuse hidden><h3>Et maintenant ?</h3>' +
-      '<p>Tu sais d’où tu pars. Le Cercle t’accompagne à partir de là, une étape après l’autre : Renaissance pour sortir du mode survie (toujours en alerte, à tout tenir à bout de bras), Libération pour aimer en accord avec toi, tes séances audio et la formation « Sors de la boucle ».</p>' +
+      '<p>Tu sais d’où tu pars. Le Cercle t’accompagne à partir de là, une étape après l’autre : Renaissance pour sortir du mode survie (toujours en alerte, à tout tenir à bout de bras), Libération pour aimer en accord avec toi, tes séances audio.</p>' +
       '<p><b>Ton point de départ est repris tel quel dans ton Cercle : tu n’as rien à refaire.</b></p>' +
       '<p class="pd-boutons"><a class="btn btn-plein" href="essai.html">Ouvrir mon Cercle</a><a class="btn btn-trait" href="abonnement.html">Découvrir Le Cercle</a></p>' +
       '<p class="pd-mention">Cadeau 2027 : gratuit · aucune carte demandée · sans engagement</p></div>';
