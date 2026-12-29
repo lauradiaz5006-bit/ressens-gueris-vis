@@ -143,7 +143,7 @@
         '<p style="margin:0;font-size:.92rem"><a href="#" data-autre="' + autre + '">Écouter aussi « ' + esc(INFOS[autre].titre) + ' »</a></p></div></div>' +
         '<div class="so-suite"><h2>Cette séance fait partie du Cercle</h2>' +
         '<p>À chaque étape, deux nouvelles séances, ton carnet Renaissance pour sortir du mode survie (toujours en alerte, à tout tenir à bout de bras), ton livret Libération pour aimer en accord avec toi, et la formation « Sors de la boucle ». Tout dans ton appli, à ton rythme.</p>' +
-        '<a class="btn btn-plein" href="essai.html">Ouvrir mon mois offert</a><small>30 jours offerts · aucune carte demandée · sans engagement</small></div>';
+        '<a class="btn btn-plein" href="essai.html">Ouvrir mon Cercle</a><small>30 jours offerts · aucune carte demandée · sans engagement</small></div>';
       zone.querySelector('[data-autre]').addEventListener('click', function (e) { e.preventDefault(); var j = (lire() || {}).j; if (j) ouvrir(autre, { jeton: j, seance: autre }); });
       window.scrollTo({ top: zone.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
     }

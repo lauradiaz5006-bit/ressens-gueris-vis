@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#6B2F5B">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Ton mois offert dans Le Cercle · Genesolia</title>
+  <title>Ton Cercle gratuit · Genesolia</title>
   <link rel="stylesheet" href="assets/site.css">
   <style>
     .e-zone{min-height:calc(100vh - 70px);padding:3rem 16px 4rem;background:radial-gradient(40rem 26rem at 85% 0%,rgba(248,214,200,.6),transparent 60%),var(--nacre)}
@@ -54,7 +54,7 @@
     <div class="e-boite">
       <ol class="e-etapes" aria-label="Étapes">
         <li id="et-1">Ton compte</li>
-        <li id="et-3">Ton mois offert</li>
+        <li id="et-3">Ton Cercle</li>
       </ol>
       <div class="e-carte" id="e-carte" aria-live="polite"><p>Chargement…</p></div>
     </div>
@@ -91,9 +91,9 @@
       etape(1);
       try { localStorage.setItem('retour-apres-connexion', 'essai.html'); } catch (e) {}
       carte.innerHTML =
-        '<h1>Ton mois offert commence ici</h1>' +
+        '<h1>Ton Cercle gratuit commence ici</h1>' +
         '<p>Deux petites étapes, deux minutes en tout. D\'abord ton compte : c\'est là que vivront tes livres, tes réponses et ton parcours.</p>' +
-        '<div class="e-offre"><p class="e-gros">Ton 1<sup>er</sup> mois : 0 €</p><p class="e-aide">Aucune carte demandée · ensuite 17,77 € par mois au lieu de 24,90 € (offre de lancement jusqu’au 31 mars), sans engagement</p></div>' +
+        '<div class="e-offre"><p class="e-gros">Le Cercle est gratuit</p><p class="e-aide">Aucune carte demandée, sans engagement</p></div>' +
         '<div class="e-actions"><a class="btn btn-plein" href="login.html?inscription&amp;retour=essai.html">Créer mon compte</a><a class="btn btn-trait" href="login.html?retour=essai.html">J\'ai déjà un compte</a></div>';
       suivi('essai-etape-1');
     }
@@ -102,12 +102,12 @@
     function etape3() {
       etape(3);
       carte.innerHTML =
-        '<h1>Ton mois offert t\'attend' + (prenom() ? ', ' + esc(prenom()) : '') + '</h1>' +
-        '<p>Dernière étape : un clic, et ton Cercle s\'ouvre tout de suite, pour 30 jours.</p>' +
+        '<h1>Ton Cercle t\'attend' + (prenom() ? ', ' + esc(prenom()) : '') + '</h1>' +
+        '<p>Dernière étape : un clic, et ton Cercle s\'ouvre tout de suite.</p>' +
         (pdFait() ? '<p class="e-offre" style="margin:1rem 0"><b>Ton point de départ est déjà fait.</b> Il est repris tel quel dans ton Cercle : tu n\'as rien à refaire.</p>' : '') +
         '<p><b>Dès aujourd\'hui, tu as :</b></p>' + CONTENU +
-        '<div class="e-actions"><button class="btn btn-plein" type="button" id="e-ouvrir">Ouvrir mon mois offert</button></div>' +
-        '<p class="e-rassure">Aucune carte demandée. Tu reçois ton accès par e-mail, et avant la fin de ton mois, on t\'écrit pour te proposer de continuer si tu le souhaites.</p>' +
+        '<div class="e-actions"><button class="btn btn-plein" type="button" id="e-ouvrir">Ouvrir mon Cercle</button></div>' +
+        '<p class="e-rassure">Aucune carte demandée. Tu reçois ton accès par e-mail.</p>' +
         '<p class="e-erreur" role="alert"></p>';
       var bt = document.getElementById('e-ouvrir'), err = carte.querySelector('.e-erreur');
       bt.addEventListener('click', function () {
@@ -124,10 +124,10 @@
           if (d.statut === 'utilise') { dejaUtilise(); return; }
           if (d.statut === 'confirmation') { err.textContent = 'Confirme d\'abord ton adresse avec le lien reçu par e-mail, puis reviens ici.'; }
           else { err.textContent = 'Reconnecte-toi, puis réessaie.'; }
-          bt.disabled = false; bt.textContent = 'Ouvrir mon mois offert';
+          bt.disabled = false; bt.textContent = 'Ouvrir mon Cercle';
         }).catch(function () {
           err.textContent = 'L\'ouverture n\'a pas fonctionné. Réessaie dans un instant.';
-          bt.disabled = false; bt.textContent = 'Ouvrir mon mois offert';
+          bt.disabled = false; bt.textContent = 'Ouvrir mon Cercle';
         });
       });
       suivi('essai-etape-3');
@@ -136,9 +136,9 @@
     /* Un mois offert déjà utilisé sur ce compte */
     function dejaUtilise() {
       carte.innerHTML =
-        '<h1>Ton mois offert est terminé</h1>' +
-        '<p>Il ne s\'ouvre qu\'une fois par compte. Pour retrouver ton Cercle, tu peux t\'abonner : c\'est ouvert.</p>' +
-        '<div class="e-actions"><a class="btn btn-plein" href="abonnement.html">Retrouver le Cercle</a></div>';
+        '<h1>Ton Cercle est ouvert</h1>' +
+        '<p>Le Cercle est gratuit : tu peux y retourner quand tu veux.</p>' +
+        '<div class="e-actions"><a class="btn btn-plein" href="cercle.html">Ouvrir mon Cercle</a></div>';
     }
 
     function pdFait() { try { var x = JSON.parse(localStorage.getItem('genesolia-carnet-point-de-depart') || 'null'); return !!(x && x.v && x.v.fait); } catch (e) { return false; } }

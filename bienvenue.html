@@ -90,7 +90,7 @@
     try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) {}
     function afficherFin(fin) {
       var el = document.getElementById('b-fin');
-      el.innerHTML = 'Ton mois offert dure jusqu\'au <b>' + fin.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</b> · aucune carte demandée';
+      el.innerHTML = 'Le Cercle est gratuit · aucune carte demandée';
       el.hidden = false;
     }
     if (!sb) return;

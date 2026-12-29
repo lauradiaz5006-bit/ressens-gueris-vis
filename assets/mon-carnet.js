@@ -863,7 +863,7 @@
       '<p class="mc-boutons-l"><a class="btn btn-trait" href="mode-emploi-suivi.html">Lire le mode d’emploi du suivi</a> <a class="btn btn-trait" href="arbre-de-vie-affiche.html">Imprimer mon affiche</a></p>', 'mc-encadre-or mc-arbre-encart');
   }
   function offreCercle() {
-    return '<aside class="mc-encadre mc-encadre-or mc-verrou"><p class="mc-encadre-t">La suite de ton suivi fait partie du Cercle</p><p>Tes 3 premières semaines sont offertes. Avec Le Cercle, tu vis aussi la semaine 4 : ton geste nouveau et ton bilan, et toute la suite de ton année, en plus de ton carnet du mois, de ton guide et de tout le site.</p><p><a class="btn btn-plein" href="abonnement.html">Découvrir Le Cercle, 1 mois offert</a></p></aside>';
+    return '<aside class="mc-encadre mc-encadre-or mc-verrou"><p class="mc-encadre-t">La suite de ton suivi fait partie du Cercle</p><p>Tes 3 premières semaines sont ouvertes à tous. Avec Le Cercle, gratuit, tu vis aussi la semaine 4 : ton geste nouveau et ton bilan, et toute la suite de ton année, en plus de ton carnet du mois, de ton guide et de tout le site.</p><p><a class="btn btn-plein" href="abonnement.html">Découvrir Le Cercle, gratuit</a></p></aside>';
   }
   /* La séance audio du mois (mes-seances.html) : cycle 1 = induction + voyage, cycle 2 = induction + méditation audio.
      L'ancre #seance-cN-MM met en avant, dans « Mes séances », la séance qui correspond au fichier de l'étape (même mois que assets/seances.js). */
