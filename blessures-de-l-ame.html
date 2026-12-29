@@ -210,7 +210,7 @@
         <p>Rejet et abandon sont les deux blessures les plus souvent confondues : <a href="blessure-rejet-ou-abandon.html">voir la différence en un tableau</a>. Pour comprendre les protections qui accompagnent chaque blessure, lis <a href="masques-des-5-blessures.html">les cinq masques : fuyant, dépendant, masochiste, contrôlant, rigide</a>. En amour, deux articles approfondissent <a href="blessure-abandon-relation-amoureuse.html">la blessure d'abandon dans le couple</a> et <a href="blessure-trahison-relation-amoureuse.html">la blessure de trahison dans le couple</a>.</p>
 
         <h2>Pour aller plus loin</h2>
-        <p>La <a href="methode.html">méthode des deux cycles</a> explique comment une blessure se rejoue en boucle et comment en sortir. La formation <a href="formation.html">« Sors de la boucle »</a> t'accompagne pas à pas, et <a href="mon-mois.html">Le Cercle</a> te propose chaque mois un carnet pour avancer.</p>
+        <p>La <a href="methode.html">méthode des deux cycles</a> explique comment une blessure se rejoue en boucle et comment en sortir. <a href="mon-mois.html">Le Cercle</a> te propose chaque mois un carnet pour avancer.</p>
         <div class="actions">
           <a class="btn btn-plein" href="genosociogramme.html">Dessiner mon arbre familial</a>
           <a class="btn btn-trait" href="methode.html">La méthode des deux cycles</a>
@@ -257,7 +257,7 @@
     var msg=n/tous>=.6?'Cette blessure te parle beaucoup.':n/tous>=.34?'Cette blessure te parle.':'Une piste à garder en tête.';
     r.innerHTML='<strong>'+n+' phrase'+(n>1?'s':'')+' sur '+tous+'</strong> · '+msg+'<div class="jauge"><i style="width:'+Math.round(n/tous*100)+'%"></i></div><a href="'+PG[k]+'.html">Lire tout sur '+noms[k]+'</a>';
   }
-  document.querySelectorAll('[data-blessure] input').forEach(function(i){i.addEventListener('change',function(){retour(i.closest('[data-blessure]'));maj();z.classList.toggle('plein',!!document.querySelector('[data-blessure] input:checked'));if(z.classList.contains('plein')&&!z.querySelector('.b-actions'))z.insertAdjacentHTML('beforeend','<div class="b-actions"><button type="button" class="btn btn-plein" id="b-garder">Garder ce résultat dans mon espace</button><a class="btn btn-trait" href="genosociogramme.html">Chercher d\'où elle vient dans mon arbre</a><a class="btn btn-trait" href="formation.html">Sortir de la boucle</a></div>');pilule();});});
+  document.querySelectorAll('[data-blessure] input').forEach(function(i){i.addEventListener('change',function(){retour(i.closest('[data-blessure]'));maj();z.classList.toggle('plein',!!document.querySelector('[data-blessure] input:checked'));if(z.classList.contains('plein')&&!z.querySelector('.b-actions'))z.insertAdjacentHTML('beforeend','<div class="b-actions"><button type="button" class="btn btn-plein" id="b-garder">Garder ce résultat dans mon espace</button><a class="btn btn-trait" href="genosociogramme.html">Chercher d\'où elle vient dans mon arbre</a><a class="btn btn-trait" href="essai.html">Ouvrir mon Cercle</a></div>');pilule();});});
 })();
 </script>
 </body>

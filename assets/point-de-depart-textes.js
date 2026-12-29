@@ -303,7 +303,7 @@ window.POINT_DEPART = {
    "M’accorder une pause quand je remarque que je suis fatiguée.",
    "Créer chez moi un petit espace où je peux me poser tranquillement."
   ],
-  "consigne2": "Pour le cycle 2, « Aimer en paix », écris avec tes mots une à trois choses que tu souhaites déposer ou libérer dans tes liens ou ton histoire. Déposer peut simplement vouloir dire mettre en mots ce que tu portes et lui donner moins de place. Classe tes cibles par ordre d’importance pour toi aujourd’hui : 1 pour ta priorité, puis 2 et 3 si tu en as d’autres. Ta première cible orientera ton livret et ton parcours « Sors de la boucle ».",
+  "consigne2": "Pour le cycle 2, « Aimer en paix », écris avec tes mots une à trois choses que tu souhaites déposer ou libérer dans tes liens ou ton histoire. Déposer peut simplement vouloir dire mettre en mots ce que tu portes et lui donner moins de place. Classe tes cibles par ordre d’importance pour toi aujourd’hui : 1 pour ta priorité, puis 2 et 3 si tu en as d’autres. Ta première cible orientera ton livret et ton parcours.",
   "exemples2": [
    "Donner moins de place à la peur d’être quittée quand l’autre prend du temps pour soi.",
    "Déposer la culpabilité que je ressens lorsque je dis non à ma famille.",
